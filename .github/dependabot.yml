@@ -1,0 +1,66 @@
+# Bağımlılık güncellemeleri (Ar-Ge İP0). Güvenlik güncellemeleri (Dependabot security updates) takvimden
+# bağımsız, açık yayımlandığında gelir; aşağıdaki takvim sürüm güncellemeleri içindir.
+# Küçük ve yama sürümleri tek PR'da toplanır; büyük sürüm atlamaları ayrı PR olarak gelir ve gözden
+# geçirilmeden birleştirilmez.
+version: 2
+
+updates:
+  # Python: alt sınırlar (>=) yalnızca açık varsa ya da yeni sürüm aralığın dışına düşerse yükseltilir
+  - package-ecosystem: pip
+    directories:
+      - /gateway
+      - /packages/telveguard-core
+      - /packages/telveguard-contextforge
+      - /packages/telveguard-agent
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "Bağımlılık"
+    groups:
+      python-kucuk:
+        update-types: [minor, patch]
+
+  # Eklenti tarayıcı testleri (Playwright, tam sürümle sabit)
+  - package-ecosystem: npm
+    directory: /extension/tests
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "Bağımlılık"
+    groups:
+      npm-kucuk:
+        update-types: [minor, patch]
+
+  # Gateway imajının taban imajı (python:3.12-slim)
+  - package-ecosystem: docker
+    directory: /gateway
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    commit-message:
+      prefix: "Bağımlılık"
+    ignore:
+      # Python ara sürümü bilinçli seçilir (3.12 -> 3.13 gibi), otomatik atlanmaz
+      - dependency-name: python
+        update-types: [version-update:semver-minor, version-update:semver-major]
+
+  # Action'lar commit SHA'sıyla sabit; Dependabot SHA'yı ve yorumdaki sürümü birlikte günceller
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    commit-message:
+      prefix: "Bağımlılık"
+    groups:
+      actions:
+        patterns: ["*"]
