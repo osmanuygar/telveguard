@@ -14,6 +14,10 @@
 - Pillow 13.0 (görsel/PDF ek taramasındaki heap overflow, decompression bomb ve DoS CVE'leri), transformers 5.10
   ve torch 2.10 (model/checkpoint yüklemede RCE CVE'leri), eklenti testlerinde Playwright 1.65.1
   (CVE-2025-59288). llm-guard sabitlerinden gelen transformers, json-repair ve cryptography bulguları açık kalıyor.
+- Bağımlılık hattı: Dependabot (pip, npm, Docker taban imajı, GitHub Actions; haftalık, küçük sürümler tek PR'da)
+  ve `audit` iş akışı (pip-audit + npm audit; her push / PR'da ve haftalık). Düzeltmesi olmayan açıklar
+  iş akışında gerekçesiyle yoksayılır (şu an orjson, `cpex` üzerinden). Dependabot'un yama sürümü PR'ları
+  zorunlu kontroller (testler + audit) geçince otomatik birleşir; küçük ve büyük sürümler onay bekler.
 
 ### Koruma
 

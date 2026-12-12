@@ -1,0 +1,56 @@
+# Bağımlılık açığı taraması (Ar-Ge İP0): Python (pip-audit) ve eklenti testleri (npm audit).
+# Her push / PR'da ve haftalık: kod değişmese de yeni yayımlanan CVE'ler yakalanır.
+name: audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"   # pazartesi 08:00 (Europe/Istanbul)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: "3.12"   # gateway imajıyla aynı
+      - name: Dağıtılan bağımlılıkları kur
+        # Yalnızca imajlara giren paketler: gateway + core + contextforge + agent. Test araçları
+        # (pytest, openai, anthropic SDK) dağıtılmadığı için taranmaz.
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          pip install -r gateway/requirements.txt \
+              -e packages/telveguard-core -e packages/telveguard-contextforge -e packages/telveguard-agent
+      - name: pip-audit
+        # Yoksayılanlar: düzeltilmiş sürümü OLMAYAN açıklar. Her biri gerekçesiyle; düzeltme çıkınca
+        # (Dependabot PR'ı açar) satırı silin.
+        #   orjson (cpex üzerinden, contextforge): PYSEC-2026-4403..4406 - 3.13.0 son sürüm, düzeltme yok.
+        run: |
+          pip-audit --skip-editable --desc on \
+              --ignore-vuln PYSEC-2026-4403 \
+              --ignore-vuln PYSEC-2026-4404 \
+              --ignore-vuln PYSEC-2026-4405 \
+              --ignore-vuln PYSEC-2026-4406
+
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: npm audit (eklenti testleri)
+        working-directory: extension/tests
+        run: npm audit --audit-level=high
