@@ -9,6 +9,14 @@
 - Bağımlılık alt sınırları yükseldi: `pillow>=13.0`, `ner` eki `transformers>=5.10` + `torch>=2.10`.
   llm-guard 0.3.16 `transformers==4.51.3` sabitlediği için `ner` ve `llmguard` ekleri artık aynı ortama kurulamaz.
 
+### Mevzuat kataloğu
+
+- EU AI Act kullanım türleri, risk sınıfları, yürürlük tarihleri, yükümlülük metinleri ve VERBİS kategorileri
+  `compliance.py`'den `gateway/app/catalog/regulation.yaml`'a taşındı (Ar-Ge İP1). Mevzuat değişikliği artık
+  kod değişikliği gerektirmez. Her kullanım türü dayandığı kaynağı gösterir; katalog açılışta doğrulanır.
+  Çıktılar değişmedi; envanter ve VERBİS yanıtlarına `catalog` (sürüm, tarih) ve envantere `legal_sources`
+  eklendi. Kurum kataloğu için `TELVEGUARD_REGULATION_CATALOG`.
+
 ### Güvenlik
 
 - Pillow 13.0 (görsel/PDF ek taramasındaki heap overflow, decompression bomb ve DoS CVE'leri), transformers 5.10

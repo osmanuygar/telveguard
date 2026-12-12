@@ -159,3 +159,81 @@ def test_inventory_and_verbis_endpoints(client, monkeypatch):  # noqa: F811
     r = client.get("/v1/reports/verbis?format=csv", headers=h)
     assert r.headers["content-disposition"].endswith('verbis-taslak.csv"')
     assert client.get("/v1/inventory").status_code == 401             # yönetici değil
+
+
+# ---------------- mevzuat kataloğu (catalog/regulation.yaml) ----------------
+
+import copy  # noqa: E402
+
+import yaml  # noqa: E402
+
+
+@pytest.fixture
+def shipped_catalog():
+    cat = c.load_catalog(str(c.DEFAULT_CATALOG_PATH))
+    yield copy.deepcopy(cat)
+    c.use_catalog(cat)   # testler kataloğu değiştirse de sonrakiler sevk edilenle koşsun
+
+
+def test_shipped_catalog_is_valid_and_traceable(shipped_catalog):
+    cat = shipped_catalog
+    assert c.catalog_info() == {"version": cat["version"], "as_of": cat["as_of"]}
+    used = {s for uc in cat["use_cases"].values() for s in uc["sources"]}
+    used |= set(cat["verbis"]["sources"]) | set(cat["verbis"]["transfer_basis_hint"]["sources"])
+    assert used == set(cat["sources"])                                     # tanımlı ama kullanılmayan kaynak yok
+    assert all("digital_omnibus" in uc["sources"] for uc in cat["use_cases"].values()
+               if uc["risk"] in ("high", "limited") or "Omnibus" in uc["ref"])  # ertelenen / yeni maddeler
+
+
+def test_reports_carry_catalog_version_and_sources():
+    inv = c.build_inventory(INV, USAGE, TODAY)
+    assert inv["catalog"] == c.catalog_info()
+    ik = next(s for s in inv["systems"] if s["id"] == "ik")
+    assert {s["id"] for s in ik["legal_sources"]} == {"ai_act", "digital_omnibus"}
+    assert all(s["title"] for s in ik["legal_sources"])
+    assert c.build_verbis(INV, VERBIS_ROWS, "2 yıl")["catalog"] == c.catalog_info()
+
+
+def test_catalog_change_needs_no_code_change(shipped_catalog, tmp_path, monkeypatch):
+    """Mevzuat değişikliği yalnızca YAML ile: yeni tarih ve yeni metin rapora yansır."""
+    cat = shipped_catalog
+    cat["version"], cat["as_of"] = "2027.01.0", "2027-01"
+    cat["use_cases"]["recruitment"]["applies_from"] = "2028-06-01"
+    cat["use_cases"]["code_assistant"]["extra_obligations"] = ["Üretilen kodu insan gözden geçirmeli."]
+    path = tmp_path / "regulation.yaml"
+    path.write_text(yaml.safe_dump(cat, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setenv("TELVEGUARD_REGULATION_CATALOG", str(path))
+    c.use_catalog(c.load_catalog())
+    assert c.catalog_info() == {"version": "2027.01.0", "as_of": "2027-01"}
+    assert "2028-06-01" in " ".join(c.obligations("recruitment"))
+    assert c.obligations("code_assistant") == [c.AI_LITERACY, "Üretilen kodu insan gözden geçirmeli."]
+
+
+def _broken(cat, path, value):
+    *keys, last = path
+    node = cat
+    for k in keys:
+        node = node[k]
+    if value is KeyError:
+        del node[last]
+    else:
+        node[last] = value
+    return cat
+
+
+@pytest.mark.parametrize("path,value,msg", [
+    (["schema"], 2, "schema"),
+    (["version"], KeyError, "version"),
+    (["use_cases", "recruitment", "risk"], "orta", "bilinmeyen risk"),
+    (["use_cases", "recruitment", "applies_from"], "2.12.2027", "YYYY-MM-DD"),
+    (["use_cases", "recruitment", "sources"], ["ai_akt"], "tanımsız kaynak"),
+    (["use_cases", "recruitment", "sources"], [], "sources"),
+    (["use_cases", "recruitment", "label"], KeyError, "eksik alan"),
+    (["texts", "prohibited"], "Yasak ({madde})", "texts.prohibited"),
+    (["texts", "ai_literacy"], KeyError, "texts: eksik"),
+    (["verbis", "categories"], {}, "verbis.categories"),
+    (["sources", "kvkk_9", "in_force"], "1.6.2024", "in_force"),
+])
+def test_invalid_catalog_rejected(shipped_catalog, path, value, msg):
+    with pytest.raises(ValueError, match=msg):
+        c.validate_catalog(_broken(shipped_catalog, path, value))

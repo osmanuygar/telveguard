@@ -6,81 +6,154 @@ AI envanteri, EU AI Act risk sınıflandırması ve VERBİS taslağı.
 Risk sınıfını model ya da trafik değil KULLANIM AMACI belirler: aynı model müşteri sorularını
 yanıtlarken "sınırlı", işe alımda aday elerken "yüksek" risklidir. Bu yüzden kurum AI
 sistemlerini `inventory.yaml`'da beyan eder (ad, ekip, modeller, kullanım amacı); Telveguard
-beyanı aşağıdaki kataloğa göre sınıflandırır ve denetim kayıtlarında görülüp hiçbir beyana
+beyanı mevzuat kataloğuna göre sınıflandırır ve denetim kayıtlarında görülüp hiçbir beyana
 uymayan kullanımları "beyan edilmemiş" diye işaretler.
 
-Kaynaklar (2026-09 itibarıyla):
-  * Regulation (EU) 2024/1689 (AI Act): md. 4, 5, 26, 50; Ek III
-  * Regulation (EU) 2026/1744 (Digital Omnibus on AI, yürürlük 27.07.2026): Ek III yüksek risk
-    2.12.2027, Ek I 2.8.2028, md. 50 şeffaflık 2.8.2026, yeni yasaklar (md. 5(1)(ba),(bb)) 2.12.2026;
-    md. 4 AI okuryazarlığı "personelin gelişimini destekleme" yükümlülüğüne yumuşatıldı
-  * 6698 sayılı KVKK md. 9 (7499 sayılı Kanunla değişik, 1.6.2024): yeterlilik -> uygun güvenceler
-    (standart sözleşme: imzadan sonra 5 iş günü içinde Kurul'a bildirim; BCR) -> istisnai haller
-  * Veri Sorumluları Sicili Hakkında Yönetmelik (VERBİS başlıkları)
+Mevzuat bilgisi (kullanım türleri, risk sınıfları, yürürlük tarihleri, yükümlülük metinleri,
+VERBİS kategorileri ve kaynaklar) kodda değil `catalog/regulation.yaml`'dadır. Mevzuat değişince
+o dosya güncellenir; başka bir katalog için TELVEGUARD_REGULATION_CATALOG.
 """
 import csv
 import io
+import os
 from datetime import date
 from fnmatch import fnmatchcase
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import yaml
 
 from .xray import _csv_safe  # CSV formül enjeksiyonu koruması (KVKK raporuyla aynı)
 
-DISCLAIMER = ("TASLAK - hukuki tavsiye değildir. Risk sınıfı beyan edilen kullanım amacına göre "
-              "otomatik önerilmiştir; nihai değerlendirme hukuk / uyum biriminindir.")
+# ---------------- mevzuat kataloğu ----------------
 
-AI_LITERACY = "Personelin AI okuryazarlığının geliştirilmesini destekleyin (md. 4)."
-HIGH_RISK_DEPLOYER = [
-    "Sağlayıcının kullanım talimatına uygun kullanın (md. 26/1).",
-    "Yetkin ve yetkili kişilerle insan gözetimi sağlayın (md. 26/2).",
-    "Girdi verisinin amaca uygun ve temsil edici olmasını sağlayın (md. 26/4).",
-    "İşleyişi izleyin; ciddi olayları sağlayıcıya ve otoriteye bildirin (md. 26/5).",
-    "Otomatik kayıtları en az 6 ay saklayın (md. 26/6) - Telveguard denetim kaydı bunu karşılar.",
-    "Etkilenen kişileri, hakkında karar verilmesinde yüksek riskli AI kullanıldığı konusunda bilgilendirin (md. 26/11).",
-]
+DEFAULT_CATALOG_PATH = Path(__file__).parent / "catalog" / "regulation.yaml"
+CATALOG_SCHEMA = 1
+RISKS = ("prohibited", "high", "limited", "minimal")
+_TEXT_KEYS = ("disclaimer", "ai_literacy", "prohibited", "high_risk_deployer", "high_risk_timing")
 
-# id -> (etiket, risk, dayanak, yürürlük, ek yükümlülükler)
-# risk: prohibited | high | limited | minimal
-USE_CASES: Dict[str, Dict[str, Any]] = {
-    # ---- md. 5 yasak uygulamalar ----
-    "manipulation": ("Bilinçaltı / manipülatif tekniklerle davranışı çarpıtma", "prohibited", "md. 5(1)(a)", "2025-02-02"),
-    "exploiting_vulnerabilities": ("Yaş, engellilik, sosyoekonomik durum zaafının istismarı", "prohibited", "md. 5(1)(b)", "2025-02-02"),
-    "intimate_imagery": ("Rızasız mahrem görüntü üretme / değiştirme", "prohibited", "md. 5(1)(ba) (Omnibus)", "2026-12-02"),
-    "csam": ("Çocuk istismarı içeriği üretme / değiştirme", "prohibited", "md. 5(1)(bb) (Omnibus)", "2026-12-02"),
-    "social_scoring": ("Sosyal puanlama", "prohibited", "md. 5(1)(c)", "2025-02-02"),
-    "predictive_policing": ("Yalnızca profillemeye dayalı suç tahmini", "prohibited", "md. 5(1)(d)", "2025-02-02"),
-    "facial_scraping": ("Hedefsiz yüz görüntüsü toplama (internet / kamera)", "prohibited", "md. 5(1)(e)", "2025-02-02"),
-    "emotion_recognition_workplace": ("İşyerinde / eğitimde duygu tanıma (tıbbi / güvenlik hariç)", "prohibited", "md. 5(1)(f)", "2025-02-02"),
-    "sensitive_biometric_categorisation": ("Irk, siyasi görüş, din, cinsel yönelim çıkaran biyometrik sınıflandırma", "prohibited", "md. 5(1)(g)", "2025-02-02"),
-    "realtime_biometric_id_public": ("Kamuya açık alanda gerçek zamanlı uzaktan biyometrik tanıma (kolluk)", "prohibited", "md. 5(1)(h)", "2025-02-02"),
-    # ---- Ek III yüksek risk ----
-    "biometric_identification": ("Uzaktan biyometrik tanıma", "high", "Ek III 1(a)", "2027-12-02"),
-    "biometric_categorisation": ("Hassas / korunan niteliklere göre biyometrik sınıflandırma", "high", "Ek III 1(b)", "2027-12-02"),
-    "emotion_recognition": ("Duygu tanıma (işyeri / eğitim dışı)", "high", "Ek III 1(c)", "2027-12-02"),
-    "critical_infrastructure": ("Kritik altyapı güvenlik bileşeni (dijital altyapı, trafik, su, gaz, ısı, elektrik)", "high", "Ek III 2", "2027-12-02"),
-    "education_admission": ("Eğitime kabul / yerleştirme", "high", "Ek III 3(a)", "2027-12-02"),
-    "education_assessment": ("Öğrenme çıktısı değerlendirme / seviye belirleme / sınav gözetimi", "high", "Ek III 3(b)-(d)", "2027-12-02"),
-    "recruitment": ("İşe alım: ilan hedefleme, başvuru eleme, aday değerlendirme", "high", "Ek III 4(a)", "2027-12-02"),
-    "worker_management": ("Terfi, fesih, görev dağılımı, performans izleme", "high", "Ek III 4(b)", "2027-12-02"),
-    "public_benefits": ("Kamu yardımı / sağlık hizmeti uygunluk değerlendirmesi", "high", "Ek III 5(a)", "2027-12-02"),
-    "credit_scoring": ("Kredi değerliliği / kredi skoru", "high", "Ek III 5(b)", "2027-12-02"),
-    "insurance_pricing": ("Hayat / sağlık sigortası risk değerlendirme ve fiyatlama", "high", "Ek III 5(c)", "2027-12-02"),
-    "emergency_dispatch": ("Acil çağrı sınıflandırma / acil servis yönlendirme", "high", "Ek III 5(d)", "2027-12-02"),
-    "law_enforcement": ("Kolluk: mağduriyet / tekrar suç riski, delil güvenilirliği, profilleme", "high", "Ek III 6", "2027-12-02"),
-    "migration_border": ("Göç, iltica, sınır kontrolü", "high", "Ek III 7", "2027-12-02"),
-    "justice_elections": ("Yargıya destek / seçim ve oy davranışını etkileme", "high", "Ek III 8", "2027-12-02"),
-    # ---- md. 50 şeffaflık (sınırlı risk) ----
-    "chatbot_public": ("Kişilerle doğrudan etkileşen asistan / chatbot", "limited", "md. 50(1)", "2026-08-02"),
-    "public_content_generation": ("Kamuoyuna yönelik üretilen metin / görsel / deepfake", "limited", "md. 50(2), 50(4)", "2026-08-02"),
-    # ---- minimal risk (yalnızca md. 4) ----
-    "internal_productivity": ("Kurum içi verimlilik (özet, taslak, çeviri, arama)", "minimal", "yalnızca md. 4", "2025-02-02"),
-    "code_assistant": ("Yazılım geliştirme asistanı", "minimal", "yalnızca md. 4", "2025-02-02"),
-    "data_analysis": ("Kurum içi veri analizi / raporlama", "minimal", "yalnızca md. 4", "2025-02-02"),
-    "customer_support_internal": ("Müşteri temsilcisine taslak cevap (kişiyle doğrudan etkileşmez)", "minimal", "yalnızca md. 4", "2025-02-02"),
-}
-USE_CASES = {k: dict(zip(("label", "risk", "ref", "applies_from"), v)) for k, v in USE_CASES.items()}
+
+def _fail(msg: str) -> None:
+    raise ValueError(f"mevzuat kataloğu: {msg}")
+
+
+def _is_text_list(v: Any) -> bool:
+    return isinstance(v, list) and bool(v) and all(isinstance(x, str) and x for x in v)
+
+
+def _check_sources(where: str, refs: Any, sources: Dict[str, Any]) -> None:
+    if not _is_text_list(refs):
+        _fail(f"{where}: 'sources' boş olmayan bir liste olmalı")
+    unknown = [r for r in refs if r not in sources]
+    if unknown:
+        _fail(f"{where}: tanımsız kaynak(lar): {', '.join(unknown)}")
+
+
+def validate_catalog(cat: Any) -> None:
+    """Yanlış bir katalog sessizce yanlış rapor üretmesin: açılışta reddedilir."""
+    if not isinstance(cat, dict):
+        _fail("YAML kökü bir sözlük olmalı")
+    if cat.get("schema") != CATALOG_SCHEMA:
+        _fail(f"desteklenmeyen schema {cat.get('schema')!r} (beklenen {CATALOG_SCHEMA})")
+    for k in ("version", "as_of"):
+        if not isinstance(cat.get(k), str) or not cat[k]:
+            _fail(f"'{k}' metin olmalı")
+    sources = cat.get("sources")
+    if not isinstance(sources, dict) or not sources:
+        _fail("'sources' boş olmayan bir sözlük olmalı")
+    for sid, src in sources.items():
+        if not isinstance(src, dict) or not src.get("title"):
+            _fail(f"sources.{sid}: 'title' gerekli")
+        if "in_force" in src:
+            try:
+                date.fromisoformat(src["in_force"])
+            except (TypeError, ValueError):
+                _fail(f"sources.{sid}: 'in_force' YYYY-MM-DD olmalı")
+
+    texts = cat.get("texts") or {}
+    missing = [k for k in _TEXT_KEYS if not texts.get(k)]
+    if missing:
+        _fail(f"texts: eksik alan(lar): {', '.join(missing)}")
+    if not _is_text_list(texts["high_risk_deployer"]):
+        _fail("texts.high_risk_deployer metin listesi olmalı")
+    for k in ("prohibited", "high_risk_timing"):
+        try:
+            texts[k].format(ref="x", applies_from="x")
+        except (KeyError, IndexError, ValueError, AttributeError) as e:
+            _fail(f"texts.{k}: yalnızca {{ref}} ve {{applies_from}} kullanılabilir ({e})")
+
+    use_cases = cat.get("use_cases")
+    if not isinstance(use_cases, dict) or not use_cases:
+        _fail("'use_cases' boş olmayan bir sözlük olmalı")
+    for uid, uc in use_cases.items():
+        where = f"use_cases.{uid}"
+        if not isinstance(uc, dict):
+            _fail(f"{where}: sözlük olmalı")
+        miss = [k for k in ("label", "risk", "ref", "applies_from") if not uc.get(k)]
+        if miss:
+            _fail(f"{where}: eksik alan(lar): {', '.join(miss)}")
+        if uc["risk"] not in RISKS:
+            _fail(f"{where}: bilinmeyen risk '{uc['risk']}' (geçerli: {', '.join(RISKS)})")
+        try:
+            date.fromisoformat(uc["applies_from"])
+        except (TypeError, ValueError):
+            _fail(f"{where}: 'applies_from' YYYY-MM-DD olmalı")
+        _check_sources(where, uc.get("sources"), sources)
+        if "extra_obligations" in uc and not _is_text_list(uc["extra_obligations"]):
+            _fail(f"{where}: 'extra_obligations' metin listesi olmalı")
+
+    verbis = cat.get("verbis") or {}
+    _check_sources("verbis", verbis.get("sources"), sources)
+    cats = verbis.get("categories")
+    if not isinstance(cats, dict) or not cats or not all(isinstance(v, str) and v for v in cats.values()):
+        _fail("verbis.categories: veri türü -> kategori metni sözlüğü olmalı")
+    hint = verbis.get("transfer_basis_hint") or {}
+    if not hint.get("text"):
+        _fail("verbis.transfer_basis_hint.text gerekli")
+    _check_sources("verbis.transfer_basis_hint", hint.get("sources"), sources)
+    if not _is_text_list(verbis.get("notes")):
+        _fail("verbis.notes metin listesi olmalı")
+
+
+def load_catalog(path: Optional[str] = None) -> Dict[str, Any]:
+    path = path or os.getenv("TELVEGUARD_REGULATION_CATALOG") or DEFAULT_CATALOG_PATH
+    with open(path, encoding="utf-8") as f:
+        cat = yaml.safe_load(f)
+    validate_catalog(cat)
+    return cat
+
+
+def use_catalog(cat: Dict[str, Any]) -> None:
+    """Kataloğu modülün geri kalanına uygular (açılışta bir kez; testler başka katalogla çağırabilir)."""
+    global CATALOG, DISCLAIMER, AI_LITERACY, HIGH_RISK_DEPLOYER, USE_CASES, VERBIS_CATEGORIES
+    validate_catalog(cat)
+    t = cat["texts"]
+    CATALOG = cat
+    DISCLAIMER = t["disclaimer"]
+    AI_LITERACY = t["ai_literacy"]
+    HIGH_RISK_DEPLOYER = list(t["high_risk_deployer"])
+    USE_CASES = {k: {f: uc[f] for f in ("label", "risk", "ref", "applies_from")}
+                 for k, uc in cat["use_cases"].items()}
+    VERBIS_CATEGORIES = dict(cat["verbis"]["categories"])
+
+
+def catalog_info() -> Dict[str, str]:
+    """Raporlarda ve konsolda: sistem hangi mevzuat kataloğuna göre çalışıyor."""
+    return {"version": CATALOG["version"], "as_of": CATALOG["as_of"]}
+
+
+def use_case_sources(use_case: str) -> List[Dict[str, Any]]:
+    """Bir kullanım türünün dayandığı kaynaklar (id + katalogdaki kayıt)."""
+    return [{"id": s, **CATALOG["sources"][s]} for s in CATALOG["use_cases"][use_case]["sources"]]
+
+
+CATALOG: Dict[str, Any] = {}
+DISCLAIMER: str = ""
+AI_LITERACY: str = ""
+HIGH_RISK_DEPLOYER: List[str] = []
+USE_CASES: Dict[str, Dict[str, Any]] = {}
+VERBIS_CATEGORIES: Dict[str, str] = {}
+use_catalog(load_catalog())
 
 RISK_LABELS = {"prohibited": "Yasak", "high": "Yüksek risk", "limited": "Sınırlı risk (şeffaflık)",
                "minimal": "Minimal risk", "unclassified": "Sınıflandırılmamış"}
@@ -89,20 +162,15 @@ RISK_ORDER = {"prohibited": 0, "unclassified": 1, "high": 2, "limited": 3, "mini
 
 def obligations(use_case: str) -> List[str]:
     uc = USE_CASES[use_case]
+    t = CATALOG["texts"]
     risk = uc["risk"]
     if risk == "prohibited":
-        return [f"Bu kullanım yasaktır ({uc['ref']}, {uc['applies_from']} itibarıyla). Sistemi durdurun."]
+        return [t["prohibited"].format(ref=uc["ref"], applies_from=uc["applies_from"])]
     out = [AI_LITERACY]
     if risk == "high":
         out += HIGH_RISK_DEPLOYER
-        out.append(f"Yüksek risk yükümlülükleri {uc['applies_from']} tarihinden itibaren uygulanır "
-                   "(Omnibus ile ertelendi); kamu kurumu, kredi ve sigorta uygulayıcıları için temel "
-                   "haklar etki değerlendirmesi de gerekebilir (md. 27).")
-    if use_case == "chatbot_public":
-        out.append("Kişilere yapay zekâ ile etkileşimde oldukları bildirilmeli (md. 50/1).")
-    if use_case == "public_content_generation":
-        out.append("Üretilen içerik makine tarafından okunabilir biçimde işaretlenmeli ve deepfake / kamuoyunu "
-                   "bilgilendiren üretilmiş metin açıkça belirtilmeli (md. 50/2, 50/4).")
+        out.append(t["high_risk_timing"].format(ref=uc["ref"], applies_from=uc["applies_from"]))
+    out += CATALOG["use_cases"][use_case].get("extra_obligations", [])
     return out
 
 
@@ -179,7 +247,7 @@ def build_inventory(cfg: Dict[str, Any], usage: List[Dict[str, Any]], today: Opt
             "id": s["id"], "name": s["name"], "owner_team": s["owner_team"], "models": s["models"],
             "purpose": s["purpose"], "use_case": s["use_case"], "use_case_label": uc["label"],
             "risk": uc["risk"], "risk_label": RISK_LABELS[uc["risk"]], "legal_ref": uc["ref"],
-            "applies_from": uc["applies_from"],
+            "applies_from": uc["applies_from"], "legal_sources": use_case_sources(s["use_case"]),
             "in_force": date.fromisoformat(uc["applies_from"]) <= today,
             "obligations": obligations(s["use_case"]), "warnings": warnings,
             "observed": {"requests": sum(u["requests"] for u in rows), "users": sum(u["users"] for u in rows),
@@ -192,21 +260,12 @@ def build_inventory(cfg: Dict[str, Any], usage: List[Dict[str, Any]], today: Opt
     systems.sort(key=lambda s: (RISK_ORDER[s["risk"]], s["name"]))
     counts = {r: sum(1 for s in systems if s["risk"] == r) for r in ("prohibited", "high", "limited", "minimal")}
     counts["unclassified"] = len(undeclared)
-    return {"disclaimer": DISCLAIMER, "as_of": today.isoformat(), "summary": counts,
+    return {"disclaimer": DISCLAIMER, "as_of": today.isoformat(), "catalog": catalog_info(), "summary": counts,
             "systems": systems, "undeclared": undeclared}
 
 
 # ---------------- VERBİS taslağı ----------------
 
-# Telveguard veri türü -> VERBİS veri kategorisi. API anahtarları / token'lar kişisel veri değildir;
-# parola "İşlem Güvenliği" kategorisindedir.
-VERBIS_CATEGORIES = {
-    "TCKN": "Kimlik", "VKN": "Kimlik", "PERSON": "Kimlik",
-    "PHONE_TR": "İletişim", "EMAIL_ADDRESS": "İletişim",
-    "IBAN_TR": "Finans", "CREDIT_CARD": "Finans",
-    "LOCATION": "Lokasyon", "PLATE_TR": "Diğer (araç plakası)",
-    "SECRET_PASSWORD": "İşlem Güvenliği",
-}
 PROVIDER_COUNTRY = {"OpenAI": "ABD", "Anthropic": "ABD", "Google": "ABD", "Mistral": "Fransa (AB)",
                     "Cohere": "Kanada"}
 TO_LEGAL = "Hukuk birimi belirleyecek"
@@ -217,6 +276,7 @@ def build_verbis(cfg: Dict[str, Any], rows: List[Dict[str, Any]], retention: str
     """rows: ClickHouse'tan (entity, destination, provider, team, requests). Kategori başına bir satır.
     provider_countries: politikadaki `providers[].country` (ör. Azure bölgesi), tahminden önce gelir."""
     countries = {**PROVIDER_COUNTRY, **(provider_countries or {})}
+    verbis = CATALOG["verbis"]
     systems = cfg.get("systems") or []
     by_cat: Dict[str, Dict[str, Any]] = {}
     for r in rows:
@@ -246,15 +306,11 @@ def build_verbis(cfg: Dict[str, Any], rows: List[Dict[str, Any]], retention: str
             "yurt_disina_aktarim": "Evet" if c["external"] else "Hayır",
             "aktarilan_ulkeler": sorted({countries.get(p, "Bilinmiyor - sözleşmeye bakın") for p in providers}),
             "saglayicilar": providers,
-            "aktarim_dayanagi_kvkk_9": TO_LEGAL + " (yeterlilik / standart sözleşme + 5 iş günü içinde Kurul'a "
-                                        "bildirim / BCR / istisnai hal)" if c["external"] else "-",
+            "aktarim_dayanagi_kvkk_9": f"{TO_LEGAL} {verbis['transfer_basis_hint']['text']}" if c["external"] else "-",
             "azami_saklama_suresi": retention,
             "gozlenen_istek": c["requests"],
         })
-    return {"disclaimer": DISCLAIMER, "rows": out,
-            "notes": ["Maskelenerek giden veri de 'aktarım' sayılabilir; değerlendirme hukuk birimindedir.",
-                      "Veri güvenliği tedbirleri: maskeleme, denetim kaydı (ham prompt saklanmaz), erişim "
-                      "kontrolü (OIDC) - VERBİS 'teknik tedbirler' başlığına eklenebilir."]}
+    return {"disclaimer": DISCLAIMER, "catalog": catalog_info(), "rows": out, "notes": list(verbis["notes"])}
 
 
 VERBIS_COLUMNS = [

@@ -733,6 +733,7 @@ ile modelleri indirip bir PVC'ye koyun, `models.*` değerlerini açın.
 | `UPSTREAM_ANTHROPIC_URL`, `UPSTREAM_ANTHROPIC_KEY` | Anthropic biçimi için upstream (varsayılan `https://api.anthropic.com`) |
 | `UPSTREAM_ANTHROPIC_INTERNAL_URL`, `UPSTREAM_ANTHROPIC_INTERNAL_KEY` | Anthropic biçimini kabul eden kurum içi sunucu (opsiyonel) |
 | `POLICY_PATH`, `INVENTORY_PATH` | Politika dosyası ve AI sistem beyanları (envanter) |
+| `TELVEGUARD_REGULATION_CATALOG` | Mevzuat kataloğu (varsayılan: imajdaki `app/catalog/regulation.yaml`); bkz. "AI envanteri, EU AI Act ve VERBİS" |
 | `KAFKA_BOOTSTRAP`, `KAFKA_AUDIT_TOPIC` | Denetim kaydı; boşsa olaylar stdout'a JSON satırı olarak yazılır. Kafka'ya ulaşılamazsa (açılışta da) gateway çalışır: olaylar stdout'a, arka planda yeniden bağlanılır (`audit_kafka_unavailable` / `audit_kafka_connected`; `telveguard_audit_failures` sayar) |
 | `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM`, `KAFKA_SASL_USERNAME` / `_PASSWORD`, `KAFKA_SSL_CA_FILE`, `KAFKA_SSL_CERT_FILE` / `_KEY_FILE` | Kafka bağlantı güvenliği: `SSL`, `SASL_SSL` (SCRAM-SHA-512 varsayılan), `SASL_PLAINTEXT`; varsayılan `PLAINTEXT` |
 | `AUDIT_STORE_MASKED=1` | Maskelenmiş prompt da saklansın (ham prompt hiçbir zaman saklanmaz) |
@@ -984,6 +985,12 @@ systems:
   alanlar bilerek "hukuk birimi belirleyecek" bırakılır.
 - Takvim Digital Omnibus'a (AB 2026/1744) göredir: Ek III yüksek risk 2.12.2027, md. 50 şeffaflık
   2.8.2026, yeni yasaklar 2.12.2026.
+- **Mevzuat kataloğu:** kullanım türleri, risk sınıfları, yürürlük tarihleri, yükümlülük metinleri,
+  VERBİS kategorileri ve dayandıkları kaynaklar kodda değil `gateway/app/catalog/regulation.yaml`'dadır.
+  Mevzuat değişince bu dosya güncellenir (`version`, `as_of`); her kullanım türü dayandığı kaynağı
+  gösterir (`sources`). Kurumun kendi kataloğu için `TELVEGUARD_REGULATION_CATALOG`. Bozuk katalog
+  açılışta reddedilir (yanlış rapor üretmek yerine). Envanter ve VERBİS çıktıları katalog sürümünü
+  taşır (`catalog`); konsol envanter başlığında gösterir.
 
 **Çıktılar taslaktır, hukuki tavsiye değildir;** nihai değerlendirme hukuk / uyum birimindedir.
 Dashboard'da "AI envanteri ve uyum" bölümü ve VERBİS CSV indirme düğmesi vardır.
