@@ -16,7 +16,8 @@
   (CVE-2025-59288). llm-guard sabitlerinden gelen transformers, json-repair ve cryptography bulguları açık kalıyor.
 - Bağımlılık hattı: Dependabot (pip, npm, Docker taban imajı, GitHub Actions; haftalık, küçük sürümler tek PR'da)
   ve `audit` iş akışı (pip-audit + npm audit; her push / PR'da ve haftalık). Düzeltmesi olmayan açıklar
-  iş akışında gerekçesiyle yoksayılır (şu an orjson, `cpex` üzerinden).
+  iş akışında gerekçesiyle yoksayılır (şu an orjson, `cpex` üzerinden). Dependabot'un yama sürümü PR'ları
+  zorunlu kontroller (testler + audit) geçince otomatik birleşir; küçük ve büyük sürümler onay bekler.
 
 ### Koruma
 

@@ -1,0 +1,31 @@
+# Dependabot yama sürümü PR'larını otomatik birleştirme (Ar-Ge İP0).
+#
+# Yalnızca semver-patch güncellemeleri işaretlenir; birleştirme, main'in ruleset'indeki zorunlu kontroller
+# (test (3.12), test (3.13), python, npm) geçince GitHub tarafından yapılır. Kontrol düşerse PR açık kalır.
+# Küçük / büyük sürümler ve küçük sürüm içeren gruplanmış PR'lar insan onayı bekler.
+#
+# Gereken repo ayarları: "Allow auto-merge" açık; main'de zorunlu kontrolleri tanımlayan ruleset.
+name: dependabot-auto-merge
+
+on: pull_request
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'osmanuygar/telveguard'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98  # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Yama sürümünde auto-merge aç
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
