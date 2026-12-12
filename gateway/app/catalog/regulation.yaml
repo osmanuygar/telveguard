@@ -1,0 +1,282 @@
+# Telveguard mevzuat kataloğu (Ar-Ge İP1).
+#
+# AI Act risk sınıflandırması, yükümlülük metinleri ve VERBİS veri kategorileri burada tutulur; kod
+# (gateway/app/compliance.py) yalnızca bu dosyayı okur. Mevzuat değişince kod değil bu dosya güncellenir:
+# `version` ve `as_of` yükseltilir, değişen maddenin `sources` alanı güncel kaynağı gösterir.
+#
+# Kurulumda başka bir katalog kullanmak için: TELVEGUARD_REGULATION_CATALOG=/yol/regulation.yaml
+#
+# ÖNEMLİ: Çıktılar TASLAKTIR, hukuki tavsiye değildir; hukuk biriminin onayı gerekir.
+
+schema: 1
+version: "2026.09.0"
+as_of: "2026-09"            # kaynakların hangi tarihe kadar izlendiği
+
+sources:
+  ai_act:
+    title: "Regulation (EU) 2024/1689 (AI Act)"
+    scope: "md. 4, 5, 26, 50; Ek III"
+  digital_omnibus:
+    title: "Regulation (EU) 2026/1744 (Digital Omnibus on AI)"
+    in_force: "2026-07-27"
+    scope: >-
+      Ek III yüksek risk 2.12.2027, Ek I 2.8.2028, md. 50 şeffaflık 2.8.2026, yeni yasaklar
+      (md. 5(1)(ba),(bb)) 2.12.2026; md. 4 AI okuryazarlığı "personelin gelişimini destekleme"
+      yükümlülüğüne yumuşatıldı
+  kvkk_9:
+    title: "6698 sayılı KVKK md. 9 (7499 sayılı Kanunla değişik)"
+    in_force: "2024-06-01"
+    scope: >-
+      yeterlilik -> uygun güvenceler (standart sözleşme: imzadan sonra 5 iş günü içinde Kurul'a
+      bildirim; BCR) -> istisnai haller
+  verbis_regulation:
+    title: "Veri Sorumluları Sicili Hakkında Yönetmelik"
+    scope: "VERBİS başlıkları"
+
+texts:
+  disclaimer: >-
+    TASLAK - hukuki tavsiye değildir. Risk sınıfı beyan edilen kullanım amacına göre otomatik
+    önerilmiştir; nihai değerlendirme hukuk / uyum biriminindir.
+  ai_literacy: "Personelin AI okuryazarlığının geliştirilmesini destekleyin (md. 4)."
+  # {ref} ve {applies_from}: kullanım türünün dayanağı ve yürürlük tarihiyle doldurulur
+  prohibited: "Bu kullanım yasaktır ({ref}, {applies_from} itibarıyla). Sistemi durdurun."
+  high_risk_deployer:
+    - "Sağlayıcının kullanım talimatına uygun kullanın (md. 26/1)."
+    - "Yetkin ve yetkili kişilerle insan gözetimi sağlayın (md. 26/2)."
+    - "Girdi verisinin amaca uygun ve temsil edici olmasını sağlayın (md. 26/4)."
+    - "İşleyişi izleyin; ciddi olayları sağlayıcıya ve otoriteye bildirin (md. 26/5)."
+    - "Otomatik kayıtları en az 6 ay saklayın (md. 26/6) - Telveguard denetim kaydı bunu karşılar."
+    - "Etkilenen kişileri, hakkında karar verilmesinde yüksek riskli AI kullanıldığı konusunda bilgilendirin (md. 26/11)."
+  high_risk_timing: >-
+    Yüksek risk yükümlülükleri {applies_from} tarihinden itibaren uygulanır (Omnibus ile ertelendi);
+    kamu kurumu, kredi ve sigorta uygulayıcıları için temel haklar etki değerlendirmesi de gerekebilir
+    (md. 27).
+
+# risk: prohibited | high | limited | minimal
+# applies_from: yükümlülüğün / yasağın uygulandığı tarih (YYYY-MM-DD)
+# extra_obligations: risk sınıfının ortak yükümlülüklerine eklenen, bu kullanıma özgü maddeler
+use_cases:
+  # ---- md. 5 yasak uygulamalar ----
+  manipulation:
+    label: "Bilinçaltı / manipülatif tekniklerle davranışı çarpıtma"
+    risk: prohibited
+    ref: "md. 5(1)(a)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  exploiting_vulnerabilities:
+    label: "Yaş, engellilik, sosyoekonomik durum zaafının istismarı"
+    risk: prohibited
+    ref: "md. 5(1)(b)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  intimate_imagery:
+    label: "Rızasız mahrem görüntü üretme / değiştirme"
+    risk: prohibited
+    ref: "md. 5(1)(ba) (Omnibus)"
+    applies_from: "2026-12-02"
+    sources: [digital_omnibus]
+  csam:
+    label: "Çocuk istismarı içeriği üretme / değiştirme"
+    risk: prohibited
+    ref: "md. 5(1)(bb) (Omnibus)"
+    applies_from: "2026-12-02"
+    sources: [digital_omnibus]
+  social_scoring:
+    label: "Sosyal puanlama"
+    risk: prohibited
+    ref: "md. 5(1)(c)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  predictive_policing:
+    label: "Yalnızca profillemeye dayalı suç tahmini"
+    risk: prohibited
+    ref: "md. 5(1)(d)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  facial_scraping:
+    label: "Hedefsiz yüz görüntüsü toplama (internet / kamera)"
+    risk: prohibited
+    ref: "md. 5(1)(e)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  emotion_recognition_workplace:
+    label: "İşyerinde / eğitimde duygu tanıma (tıbbi / güvenlik hariç)"
+    risk: prohibited
+    ref: "md. 5(1)(f)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  sensitive_biometric_categorisation:
+    label: "Irk, siyasi görüş, din, cinsel yönelim çıkaran biyometrik sınıflandırma"
+    risk: prohibited
+    ref: "md. 5(1)(g)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  realtime_biometric_id_public:
+    label: "Kamuya açık alanda gerçek zamanlı uzaktan biyometrik tanıma (kolluk)"
+    risk: prohibited
+    ref: "md. 5(1)(h)"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+
+  # ---- Ek III yüksek risk (tarih: Omnibus ertelemesi) ----
+  biometric_identification:
+    label: "Uzaktan biyometrik tanıma"
+    risk: high
+    ref: "Ek III 1(a)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  biometric_categorisation:
+    label: "Hassas / korunan niteliklere göre biyometrik sınıflandırma"
+    risk: high
+    ref: "Ek III 1(b)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  emotion_recognition:
+    label: "Duygu tanıma (işyeri / eğitim dışı)"
+    risk: high
+    ref: "Ek III 1(c)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  critical_infrastructure:
+    label: "Kritik altyapı güvenlik bileşeni (dijital altyapı, trafik, su, gaz, ısı, elektrik)"
+    risk: high
+    ref: "Ek III 2"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  education_admission:
+    label: "Eğitime kabul / yerleştirme"
+    risk: high
+    ref: "Ek III 3(a)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  education_assessment:
+    label: "Öğrenme çıktısı değerlendirme / seviye belirleme / sınav gözetimi"
+    risk: high
+    ref: "Ek III 3(b)-(d)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  recruitment:
+    label: "İşe alım: ilan hedefleme, başvuru eleme, aday değerlendirme"
+    risk: high
+    ref: "Ek III 4(a)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  worker_management:
+    label: "Terfi, fesih, görev dağılımı, performans izleme"
+    risk: high
+    ref: "Ek III 4(b)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  public_benefits:
+    label: "Kamu yardımı / sağlık hizmeti uygunluk değerlendirmesi"
+    risk: high
+    ref: "Ek III 5(a)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  credit_scoring:
+    label: "Kredi değerliliği / kredi skoru"
+    risk: high
+    ref: "Ek III 5(b)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  insurance_pricing:
+    label: "Hayat / sağlık sigortası risk değerlendirme ve fiyatlama"
+    risk: high
+    ref: "Ek III 5(c)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  emergency_dispatch:
+    label: "Acil çağrı sınıflandırma / acil servis yönlendirme"
+    risk: high
+    ref: "Ek III 5(d)"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  law_enforcement:
+    label: "Kolluk: mağduriyet / tekrar suç riski, delil güvenilirliği, profilleme"
+    risk: high
+    ref: "Ek III 6"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  migration_border:
+    label: "Göç, iltica, sınır kontrolü"
+    risk: high
+    ref: "Ek III 7"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+  justice_elections:
+    label: "Yargıya destek / seçim ve oy davranışını etkileme"
+    risk: high
+    ref: "Ek III 8"
+    applies_from: "2027-12-02"
+    sources: [ai_act, digital_omnibus]
+
+  # ---- md. 50 şeffaflık (sınırlı risk) ----
+  chatbot_public:
+    label: "Kişilerle doğrudan etkileşen asistan / chatbot"
+    risk: limited
+    ref: "md. 50(1)"
+    applies_from: "2026-08-02"
+    sources: [ai_act, digital_omnibus]
+    extra_obligations:
+      - "Kişilere yapay zekâ ile etkileşimde oldukları bildirilmeli (md. 50/1)."
+  public_content_generation:
+    label: "Kamuoyuna yönelik üretilen metin / görsel / deepfake"
+    risk: limited
+    ref: "md. 50(2), 50(4)"
+    applies_from: "2026-08-02"
+    sources: [ai_act, digital_omnibus]
+    extra_obligations:
+      - >-
+        Üretilen içerik makine tarafından okunabilir biçimde işaretlenmeli ve deepfake / kamuoyunu
+        bilgilendiren üretilmiş metin açıkça belirtilmeli (md. 50/2, 50/4).
+
+  # ---- minimal risk (yalnızca md. 4) ----
+  internal_productivity:
+    label: "Kurum içi verimlilik (özet, taslak, çeviri, arama)"
+    risk: minimal
+    ref: "yalnızca md. 4"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  code_assistant:
+    label: "Yazılım geliştirme asistanı"
+    risk: minimal
+    ref: "yalnızca md. 4"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  data_analysis:
+    label: "Kurum içi veri analizi / raporlama"
+    risk: minimal
+    ref: "yalnızca md. 4"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+  customer_support_internal:
+    label: "Müşteri temsilcisine taslak cevap (kişiyle doğrudan etkileşmez)"
+    risk: minimal
+    ref: "yalnızca md. 4"
+    applies_from: "2025-02-02"
+    sources: [ai_act]
+
+# Telveguard veri türü -> VERBİS veri kategorisi. API anahtarları / token'lar kişisel veri değildir
+# (listede yoksa rapora girmez); parola "İşlem Güvenliği" kategorisindedir.
+verbis:
+  sources: [verbis_regulation]
+  categories:
+    TCKN: "Kimlik"
+    VKN: "Kimlik"
+    PERSON: "Kimlik"
+    PHONE_TR: "İletişim"
+    EMAIL_ADDRESS: "İletişim"
+    IBAN_TR: "Finans"
+    CREDIT_CARD: "Finans"
+    LOCATION: "Lokasyon"
+    PLATE_TR: "Diğer (araç plakası)"
+    SECRET_PASSWORD: "İşlem Güvenliği"
+  # Yurt dışına aktarım varsa VERBİS satırındaki "aktarım dayanağı" alanına hukuk birimi notuyla eklenir
+  transfer_basis_hint:
+    text: "(yeterlilik / standart sözleşme + 5 iş günü içinde Kurul'a bildirim / BCR / istisnai hal)"
+    sources: [kvkk_9]
+  notes:
+    - "Maskelenerek giden veri de 'aktarım' sayılabilir; değerlendirme hukuk birimindedir."
+    - >-
+      Veri güvenliği tedbirleri: maskeleme, denetim kaydı (ham prompt saklanmaz), erişim kontrolü
+      (OIDC) - VERBİS 'teknik tedbirler' başlığına eklenebilir.

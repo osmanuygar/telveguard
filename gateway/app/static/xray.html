@@ -1064,7 +1064,8 @@ function riskBadge(risk, label) {
 
 async function loadInventory() {
   const inv = await apiJson(`/v1/inventory?days=${Math.max(Number($("days").value), 30)}`);
-  $("inv-disclaimer").textContent = `${inv.disclaimer} (Tarih: ${inv.as_of})`;
+  const cat = inv.catalog ? `, mevzuat kataloğu ${inv.catalog.version} (${inv.catalog.as_of} itibarıyla)` : "";
+  $("inv-disclaimer").textContent = `${inv.disclaimer} (Tarih: ${inv.as_of}${cat})`;
   const s = inv.summary;
   $("inv-summary").replaceChildren(
     riskBadge("prohibited", `Yasak ${s.prohibited}`), riskBadge("high", `Yüksek ${s.high}`),
