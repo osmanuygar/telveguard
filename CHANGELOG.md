@@ -16,6 +16,9 @@
   kod değişikliği gerektirmez. Her kullanım türü dayandığı kaynağı gösterir; katalog açılışta doğrulanır.
   Çıktılar değişmedi; envanter ve VERBİS yanıtlarına `catalog` (sürüm, tarih) ve envantere `legal_sources`
   eklendi. Kurum kataloğu için `TELVEGUARD_REGULATION_CATALOG`.
+- Mevzuat referans veri seti iskeleti (`datasets/mevzuat`): uyum biriminin etiketleyeceği kayıt biçimi,
+  şablon ve etiketleme rehberi; `scripts/mevzuat_veri_seti.py` kayıtları doğrular (zorunlu alanlar, katalog
+  alanı biçimi, kanıt alıntısının kaynak metinde birebir geçmesi, ikinci göz) ve CI'da koşar.
 
 ### Güvenlik
 
