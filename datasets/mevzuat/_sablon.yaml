@@ -1,0 +1,41 @@
+# Yeni kayıt için bu dosyayı kopyalayın: kayitlar/<id>.yaml
+# Alanların anlamı ve kurallar: README.md. Doğrulama: python3 scripts/mevzuat_veri_seti.py
+#
+# Aşağıdaki değerler YER TUTUCUDUR, gerçek bir mevzuata ait değildir.
+
+id: 2026-ornek-kurul-karari                 # YYYY-kisa-ad; dosya adıyla aynı
+
+kaynak:
+  tur: kvkk_karar                           # resmi_gazete | kvkk_karar | kvkk_rehber | kvkk_duyuru | eur_lex
+  baslik: "Kurul kararının resmî başlığı"
+  sayi: "2026/000"                          # kanun / karar / tüzük numarası (varsa)
+  yayim_tarihi: 2026-01-01                  # Resmî Gazete'de ya da sitede yayım tarihi
+  url: "https://..."                        # resmî kaynak adresi (önerilir)
+  metin: metinler/2026-ornek-kurul-karari.txt   # tam metnin düz metin kopyası
+
+etiket:
+  ilgili: true                              # Telveguard'ın bir çıktısını değiştiriyor mu?
+  gerekce: >-
+    Bir iki cümleyle neden ilgili (ya da ilgisiz) olduğu.
+  etkiler:                                  # ilgili: false ise bu listeyi tamamen silin
+    - hedef: katalog                        # katalog | politika | dedektor | diger
+      alan: verbis.transfer_basis_hint.text # hedef katalogsa README'deki alan listesinden
+      islem: guncelle                       # ekle | guncelle | kaldir
+      eski: "değişiklikten önceki değer"    # guncelle / kaldir için
+      yeni: "değişiklikten sonraki değer"   # ekle / guncelle için
+      yururluk: 2026-01-01                  # bu etkinin uygulandığı tarih (biliniyorsa)
+      madde: "md. 9/4"
+      kanit: >-
+        Kaynak metinden BİREBİR kopyalanmış, değişikliği gösteren en kısa cümle.
+
+etiketleyen:
+  rumuz: U1                                 # gerçek ad yazmayın (README: Gizlilik)
+  tarih: 2026-01-02
+
+# İkinci göz doldurur; etiketleyenden farklı biri olmalı
+# ikinci_goz:
+#   rumuz: U2
+#   tarih: 2026-01-03
+#   karar: kabul                            # kabul | duzeltildi
+
+# notlar: "Sınır durum, tartışma, emin olunmayan nokta"
