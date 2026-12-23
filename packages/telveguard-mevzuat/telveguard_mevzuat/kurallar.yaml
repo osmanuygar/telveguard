@@ -1,0 +1,58 @@
+# İlgi filtresi kuralları (Ar-Ge İP2, kural tabanlı ilk aşama).
+#
+# Her kural TAM METİNDE bir kez sayılır (kaç kez geçtiği değil, geçip geçmediği). Eşleşen kuralların
+# puanları toplanır; toplam `esik` ve üstündeyse belge "aday" olur ve uyum birimine düşer.
+#
+# Öncelik yakalamadır: kaçırılan bir değişiklik, fazladan incelenen bir belgeden pahalıdır. Yanlış
+# alarmları ikinci aşama (sınıflandırıcı) azaltacak; bu kurallar onun altına düşmemesi gereken tabanı
+# oluşturur. Başlığa bakmak yetmez: KVKK md. 9'u değiştiren 7499 sayılı Kanun'un başlığı "Ceza
+# Muhakemesi Kanunu ile Bazı Kanunlarda Değişiklik..." idi.
+#
+# Desenler düzenli ifadedir; eşleşme büyük / küçük harf, Türkçe noktalı / noktasız i ve şapka
+# (â, î, û) farkı gözetmez. Ölçüm: telve-mevzuat olc --veri-seti datasets/mevzuat
+
+surum: 1
+esik: 3
+
+kurallar:
+  # ---- KVKK ----
+  - ad: kvkk_kanun_atfi
+    puan: 5
+    desen: '6698 sayılı'
+  - ad: kvkk_kanun_adi
+    puan: 5
+    desen: 'kişisel verilerin korunması kanunu'
+  - ad: kvkk_kurul_kurum
+    puan: 5
+    desen: 'kişisel verileri koruma (kurulu|kurumu)'
+  - ad: verbis
+    puan: 5
+    desen: 'veri sorumluları sicili|verbis'
+  - ad: yurt_disi_aktarim
+    puan: 4
+    desen: 'yurt ?dışına aktar'
+  - ad: ozel_nitelikli_veri
+    puan: 2
+    desen: 'özel nitelikli kişisel veri'
+  - ad: veri_sorumlusu_isleyen
+    puan: 1
+    desen: 'veri sorumlusu|veri işleyen'
+  - ad: kisisel_veri
+    puan: 1
+    desen: 'kişisel veri'
+
+  # ---- Yapay zekâ ----
+  - ad: ai_act
+    puan: 5
+    desen: '2024/1689|yapay zeka yasası|artificial intelligence act'
+  - ad: yapay_zeka
+    puan: 4
+    desen: 'yapay zeka'
+  - ad: yapay_zeka_en
+    puan: 4
+    desen: 'artificial intelligence|ai system'
+
+  # ---- Dedektörlerin tanıdığı veri türleri ----
+  - ad: kimlik_numarasi
+    puan: 1
+    desen: 'kimlik numarası|vergi kimlik numarası'
