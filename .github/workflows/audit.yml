@@ -39,12 +39,15 @@ jobs:
         # Yoksayılanlar: düzeltilmiş sürümü OLMAYAN açıklar. Her biri gerekçesiyle; düzeltme çıkınca
         # (Dependabot PR'ı açar) satırı silin.
         #   orjson (cpex üzerinden, contextforge): PYSEC-2026-4403..4406 - 3.13.0 son sürüm, düzeltme yok.
+        #   pillow CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, 2026-12-22): ImageMath bölme / mod; 13.0.0 son
+        #     sürüm, düzeltme yok. Telveguard ImageMath kullanmıyor (görsel açma, çizim, PDF sayfası render).
         run: |
           pip-audit --skip-editable --desc on \
               --ignore-vuln PYSEC-2026-4403 \
               --ignore-vuln PYSEC-2026-4404 \
               --ignore-vuln PYSEC-2026-4405 \
-              --ignore-vuln PYSEC-2026-4406
+              --ignore-vuln PYSEC-2026-4406 \
+              --ignore-vuln CVE-2026-137940
 
   npm:
     runs-on: ubuntu-latest
