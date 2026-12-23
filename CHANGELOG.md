@@ -19,6 +19,11 @@
 - Mevzuat referans veri seti iskeleti (`datasets/mevzuat`): uyum biriminin etiketleyeceği kayıt biçimi,
   şablon ve etiketleme rehberi; `scripts/mevzuat_veri_seti.py` kayıtları doğrular (zorunlu alanlar, katalog
   alanı biçimi, kanıt alıntısının kaynak metinde birebir geçmesi, ikinci göz) ve CI'da koşar.
+- Mevzuat toplayıcı (`packages/telveguard-mevzuat`, Ar-Ge İP2, ilk adım): Resmî Gazete günlük fihristi ve
+  mükerrer sayılar, HTML / PDF tam metin, taranmış PDF sayfaları için Tesseract OCR; kural tabanlı ilgi filtresi
+  (`kurallar.yaml`, başlık + tam metin, her eşleşme metindeki yeriyle). Çıktı veri setiyle aynı biçimde: toplanan
+  belge etiket eklenerek veri seti kaydına dönüşür. `telve-mevzuat olc` filtreyi etiketli veri setine karşı ölçer
+  (yakalama hedefi %95). Merkez sunucuda çalışır, gateway'e girmez; Dockerfile Tesseract içerir.
 
 ### Güvenlik
 

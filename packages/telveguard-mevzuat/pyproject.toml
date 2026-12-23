@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]  # SPDX license + license-files
+build-backend = "setuptools.build_meta"
+
+# Ar-Ge prototipi: merkez sunucuda çalışır, gateway'e girmez. PyPI'a yayınlanmaz (release.yml'de yok)
+# ve gateway ile birlikte sürümlenmez.
+[project]
+name = "telveguard-mevzuat"
+version = "0.1.0"
+description = "Mevzuat toplayıcı: Resmî Gazete taraması ve KVKK / AI Act ilgi filtresi (Ar-Ge)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Natural Language :: Turkish",
+    "Programming Language :: Python :: 3",
+    "Private :: Do Not Upload",
+]
+dependencies = ["httpx>=0.27", "pyyaml>=6.0", "pypdfium2>=4.30", "pillow>=13.0"]
+
+[project.scripts]
+telve-mevzuat = "telveguard_mevzuat.cli:main"
+
+[project.urls]
+Source = "https://github.com/osmanuygar/telveguard"
+
+[tool.setuptools.packages.find]
+include = ["telveguard_mevzuat*"]
+
+[tool.setuptools.package-data]
+telveguard_mevzuat = ["kurallar.yaml"]

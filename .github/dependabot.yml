@@ -12,6 +12,7 @@ updates:
       - /packages/telveguard-core
       - /packages/telveguard-contextforge
       - /packages/telveguard-agent
+      - /packages/telveguard-mevzuat
     schedule:
       interval: weekly
       day: monday
@@ -38,9 +39,11 @@ updates:
       npm-kucuk:
         update-types: [minor, patch]
 
-  # Gateway imajının taban imajı (python:3.12-slim)
+  # Gateway ve mevzuat toplayıcı imajlarının taban imajı (python:3.12-slim)
   - package-ecosystem: docker
-    directory: /gateway
+    directories:
+      - /gateway
+      - /packages/telveguard-mevzuat
     schedule:
       interval: weekly
       day: monday
