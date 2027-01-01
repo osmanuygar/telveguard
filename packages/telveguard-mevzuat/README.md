@@ -154,6 +154,27 @@ kararları, yargı kararları) gövdesi çoğunlukla taranmış görüntüdür. 
 sayfa Tesseract ile okunur (`tesseract-ocr-tur`). Tesseract yoksa sayfa okunamayan sayılır, belge
 `eksik_metin: true` ile işaretlenir ve `ozet` bunları ayrıca sayar: kör nokta sessiz kalmaz.
 
+### OCR süresi
+
+Docker imajında (Apple M1 Pro, 10 çekirdek, aarch64; Tesseract tek iş parçacığı, `OMP_THREAD_LIMIT=1`),
+iki Resmî Gazete günü, 1 sn nezaket beklemesi dahil:
+
+| Gün | Belge | Sayfa | OCR sayfası | Süre | OCR sayfa başına |
+| --- | --- | --- | --- | --- | --- |
+| 12.3.2024 | 24 | 128 | 104 | 108 sn | ~0,8 sn |
+| 12.12.2026 | 6 | 277 | 270 (247'si tek bir tebliğde) | 943 sn | ~3,5 sn |
+
+Fark sayfa yoğunluğundan: 2026'daki SGK Sağlık Uygulama Tebliği sık tablolu, küçük puntolu; 2024'teki
+kararlar seyrek metin. İki gün ortalama için yetmez; aralık olarak okuyun.
+
+- **Günlük çalıştırma:** en kötü ölçülen gün ~16 dakika; günlük cron için sorun değil.
+- **Geçmişe dönük (2024-01-01 – 2026-12-31, 1.096 gün):** günde 100–270 OCR sayfası ve sayfa başına
+  0,8–3,5 sn varsayımıyla tek süreçte ~1 ile ~12 gün arası. Hızlandırmak için yıl başına ayrı çıktı
+  klasörüyle en fazla 3 kap paralel çalıştırın (her biri kendi `--baslangic` / `--bitis` aralığıyla; aynı
+  klasöre paralel yazmayın, `durum.json` yarışır) ve sonra `belgeler/` + `metinler/` klasörlerini
+  birleştirin. Kaynak sitelere yükü artırmamak için paralel kap sayısını düşük tutun.
+- İlk bir ayı toplayıp `ozet` ile gerçek günlük OCR sayfa sayısını görmek tahmini daraltır.
+
 ## Ölçüm
 
 ```bash
