@@ -1,0 +1,2400 @@
+{
+ "head": {
+  "link": [],
+  "vars": [
+   "celex",
+   "rel",
+   "date",
+   "title",
+   "eng"
+  ]
+ },
+ "results": {
+  "distinct": false,
+  "ordered": true,
+  "bindings": [
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32026R2835"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "amends"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-12-16"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32026D1942"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-07-30"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Decision (EU) 2026/1942 of the European Central Bank of 30 July 2026 on the processing of personal data in the context of the prudential supervision of credit institutions (ECB/2026/18)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52026IP0183"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-05-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2026)0183 – Opportunities and challenges presented by a comprehensive artificial intelligence strategy for EU trade – European Parliament resolution of 20 May 2026 on opportunities and challenges presented by a comprehensive artificial intelligence strategy for EU trade (2025/2112(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52026IP0146"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-04-29"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2026)0146 – Situation of fundamental rights in the European Union in 2024 and 2025 – European Parliament resolution of 29 April 2026 on the situation of fundamental rights in the European Union in 2024 and 2025 (2025/2135(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52026IP0066"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-03-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2026)0066 – Copyright and generative artificial intelligence – opportunities and challenges – European Parliament resolution of 10 March 2026 on copyright and generative artificial intelligence – opportunities and challenges (2025/2058(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32026D0179"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2026-01-26"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2026/179 of 26 January 2026 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate level of protection of personal data by Brazil (notified under document C(2026) 373)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32025D2574"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-12-19"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2025/2574 of 19 December 2025 amending Commission Implementing Decision (EU) 2021/1772 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 8771)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52025IP0337"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-12-17"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2025)0337 – Digitalisation, artificial intelligence and algorithmic management in the workplace – shaping the future of work – European Parliament resolution of 17 December 2025 with recommendations to the Commission on digitalisation, artificial intelligence and algorithmic management in the workplace – shaping the future of work (2025/2080(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52025IP0299"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-11-26"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2025)0299 – Protection of minors online – European Parliament resolution of 26 November 2025 on the protection of minors online (2025/2060(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52025IP0286"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-11-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P10_TA(2025)0286 – Impact of artificial intelligence on the financial sector – European Parliament resolution of 25 November 2025 on the impact of artificial intelligence on the financial sector (2025/2056(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32025D1382"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-07-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2025/1382 of 15 July 2025 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the European Patent Organisation (notified under document C(2025) 4626)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32025D1226"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2025-06-24"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2025/1226 of 24 June 2025 amending Implementing Decision (EU) 2021/1772 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 3928)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52024DC0357"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2024-07-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL Second Report on the application of the General Data Protection Regulation"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52024IP0050"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2024-01-18"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P9_TA(2024)0050 – Situation of fundamental rights in the EU in 2022 and 2023 – European Parliament resolution of 18 January 2024 on the situation of fundamental rights in the European Union – annual report 2022 and 2023 (2023/2028(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52024IP0029"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2024-01-17"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P9_TA(2024)0029 – Policy implications of the development of virtual worlds – civil, company, commercial and intellectual property law issues – European Parliament resolution of 17 January 2024 on policy implications of the development of virtual worlds – civil, company, commercial and intellectual property law issues (2023/2062(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0459"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-12-12"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "P9_TA(2023)0459 – Addictive design of online services and consumer protection in the EU single market – European Parliament resolution of 12 December 2023 on addictive design of online services and consumer protection in the EU single market (2023/2043(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0358"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-10-05"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 5 October 2023 on the new European strategy for a better internet for kids (BIK+) (2023/2670(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32023D1795"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-07-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision EU 2023/1795 of 10 July 2023 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate level of protection of personal data under the EU-US Data Privacy Framework (notified under document C(2023)4745) (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0244"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-06-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament recommendation of 15 June 2023 to the Council and the Commission following the investigation of alleged contraventions and maladministration in the application of Union law in relation to the use of Pegasus and equivalent surveillance spyware (2023/2500(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32023D0975"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-05-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2023/975 of 15 May 2023 amending Commission Implementing Decision (EU) 2019/417 laying down guidelines for the management of the European Union Rapid Information System ‘RAPEX’ established under Article 12 of Directive 2001/95/EC of the European Parliament and of the Council on general product safety and its notification system (notified under document C(2023) 2817) (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0204"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-05-11"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 11 May 2023 on the adequacy of the protection afforded by the EU-US Data Privacy Framework (2023/2501(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0105"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-04-18"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 18 April 2023 on eGovernment accelerating digital public services that support the functioning of the single market (2022/2036(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52023IP0008"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2023-01-18"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 18 January 2023 on consumer protection in online video games: a European single market approach (2022/2014(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022IP0299"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-07-07"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 7 July 2022 on the control of the financial activities of the European Investment Bank — annual report 2020 (2021/2235(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022IP0275"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-07-05"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament recommendation of 5 July 2022 to the Council and the Commission on the negotiations for a cooperation agreement between the European Union and the International Criminal Police Organization (ICPO-INTERPOL) (2022/2025(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022IP0212"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-05-19"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 19 May 2022 on the Commission’s 2021 Rule of Law Report (2021/2180(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022IP0140"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-05-03"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 3 May 2022 on artificial intelligence in a digital age (2020/2266(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022DP0071"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-03-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament decision of 10 March 2022 on setting up a committee of inquiry to investigate the use of the Pegasus and equivalent surveillance spyware, and defining the subject of the inquiry, as well as the responsibilities, numerical strength and term of office of the committee (2022/2586(RSO))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32022D0480"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-03-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Decision (EU) 2022/480 of the European Parliament of 10 March 2022 on setting up a committee of inquiry to investigate the use of the Pegasus and equivalent surveillance spyware, and defining the subject of the inquiry, as well as the responsibilities, numerical strength and term of office of the committee"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52022IP0037"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2022-02-16"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 16 February 2022 on the implementation of Directive 2009/48/EC of the European Parliament and of the Council on the safety of toys (Toy Safety Directive) (2021/2040(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32022D0254"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-12-17"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2022/254 of 17 December 2021 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the Republic of Korea under the Personal Information Protection Act (notified under document C(2021) 9316) (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0464"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-11-23"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 23 November 2021 with recommendations to the Commission on digitalisation of the European reporting, monitoring and audit (2021/2054(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0405"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-10-06"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 6 October 2021 on artificial intelligence in criminal law and its use by the police and judicial authorities in criminal matters (2020/2016(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0385"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-09-16"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 16 September 2021 on fair working conditions, rights and social protection for platform workers — new forms of employment linked to digital development (2019/2186(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32021D1772"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-06-28"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2021/1772 of 28 June 2021 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2021)4800) (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32021D0915"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-06-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2021/915 of 4 June 2021 on standard contractual clauses between controllers and processors under Article 28(7) of Regulation (EU) 2016/679 of the European Parliament and of the Council and Article 29(7) of Regulation (EU) 2018/1725 of the European Parliament and of the Council (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32021D0914"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-06-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2021/914 of 4 June 2021 on standard contractual clauses for the transfer of personal data to third countries pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0262"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-05-21"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 21 May 2021 on the adequate protection of personal data by the United Kingdom (2021/2594(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0256"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-05-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 May 2021 on the ruling of the CJEU of 16 July 2020 — Data Protection Commissioner v Facebook Ireland Limited and Maximillian Schrems (‘Schrems II’), Case C-311/18 (2020/2789(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0261"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-05-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 May 2021 on shaping the digital future of Europe: removing barriers to the functioning of the digital single market and improving the use of AI for European consumers (2020/2216(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0098"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-03-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 25 March 2021 on a European strategy for data (2020/2217(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32016R0679R(03)"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "corrects"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-03-04"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "0"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52021IP0009"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2021-01-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 January 2021 on artificial intelligence: questions of interpretation and application of international law in so far as the EU is affected in the areas of civil and military uses and of state authority outside the scope of criminal justice (2020/2013(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0307"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-11-13"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 13 November 2020 on the impact of COVID-19 measures on democracy, the rule of law and fundamental rights (2020/2790(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0277"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 October 2020 on intellectual property rights for the development of artificial intelligence technologies (2020/2015(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0275"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 October 2020 with recommendations to the Commission on a framework of ethical aspects of artificial intelligence, robotics and related technologies (2020/2012(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0273"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 October 2020 with recommendations to the Commission on a Digital Services Act: adapting commercial and civil law rules for commercial entities operating online (2020/2019(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0272"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 October 2020 with recommendations to the Commission on the Digital Services Act: Improving the functioning of the Single Market (2020/2018(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0274"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-20"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 20 October 2020 on the Digital Services Act and fundamental rights issues posed (2020/2022(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0265"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-10-08"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 8 October 2020 with recommendations to the Commission on Digital Finance: emerging risks in crypto-assets — regulatory and supervisory challenges in the area of financial services, institutions and markets (2020/2034(INL))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0204"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-07-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 10 July 2020 on a comprehensive Union policy on preventing money laundering and terrorist financing — the Commission’s Action Plan and other recent developments (2020/2686(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0200"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-07-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 10 July 2020 on the European Parliament recommendation to the Council and the Commission concerning the conclusion of an agreement, under negotiation, between the European Union and New Zealand on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the New Zealand authorities competent for fighting serious crime and terrorism (COM(2019)0551 — 2020/2048(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020DC0264"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-06-24"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL Data protection as a pillar of citizens’ empowerment and the EU’s approach to the digital transition - two years of application of the General Data Protection Regulation"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020SC0115"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-06-24"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "COMMISSION STAFF WORKING DOCUMENT Accompanying the document COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL Data protection rules as a pillar of citizens empowerment and EUs approach to digital transition - two years of application of the General Data Protection Regulation"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52020IP0007"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2020-01-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 15 January 2020 on human rights and democracy in the world and the European Union’s policy on the matter — annual report 2018 (2019/2125(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52019IP0105"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-12-18"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 18 December 2019 on enabling the digital transformation of health and care in the Digital Single Market; empowering citizens and building a healthier society (2019/2804(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52019IP0031(01)"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-10-10"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 10 October 2019 on foreign electoral interference and disinformation in national and European democratic processes (2019/2810(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52019IP0156"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-03-12"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 12 March 2019 on security threats connected with the rising Chinese technological presence in the EU and possible action on the EU level to reduce them (2019/2575(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52019IP0083"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-02-12"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 12 February 2019 on the implementation of the Cross-Border Healthcare Directive (2018/2108(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32019D0419"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-01-23"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "Commission Implementing Decision (EU) 2019/419 of 23 January 2019 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by Japan under the Act on the Protection of Personal Information (Text with EEA relevance)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52019IP0037"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2019-01-17"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 17 January 2019 on cross-border restitution claims of works of art and cultural goods looted in armed conflicts and wars (2017/2023(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0528"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-12-13"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 13 December 2018 on Blockchain: a forward-looking trade policy (2018/2085(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0529"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-12-13"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 13 December 2018 on the adequacy of the protection of personal data afforded by Japan (2018/2979(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0515"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-12-12"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 12 December 2018 on the annual report on human rights and democracy in the world 2017 and the European Union’s policy on the matter (2018/2098(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0433"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-10-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 25 October 2018 on the use of Facebook users’ data by Cambridge Analytica and the impact on data protection (2018/2855(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0439"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-10-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 25 October 2018 on harnessing globalisation: trade aspects (2018/2005(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0373"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-10-03"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 3 October 2018 on distributed ledger technologies and blockchains: building trust with disintermediation (2017/2772(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0355"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-09-13"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 13 September 2018 on Europe on the Move: an agenda for the future of mobility in the EU (2017/2257(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0316"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-05"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 5 July 2018 on the adverse effects of the US Foreign Account Tax Compliance Act (FATCA) on EU citizens and in particular ‘accidental Americans’ (2018/2646(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0315"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-05"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 5 July 2018 on the adequacy of the protection afforded by the EU-US Privacy Shield (2018/2645(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0301"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the Arab Republic of Egypt on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Egyptian competent authorities for fighting serious crime and terrorism (COM(2017)0809 — 2018/2066(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0302"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the People’s Democratic Republic of Algeria on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Algerian competent authorities for fighting serious crime and terrorism (COM(2017)0811 — 2018/2067(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0298"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and Tunisia on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Tunisian competent authorities for fighting serious crime and terrorism (COM(2017)0807 — 2018/2063(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0295"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the Hashemite Kingdom of Jordan on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Jordanian competent authorities for fighting serious crime and terrorism (COM(2017)0798 — 2018/2060(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0296"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the Republic of Turkey on the exchange of personal data between the Euro pean Union Agency for Law Enforcement Cooperation (Europol) and the Turkish competent authorities for fighting serious crime and terrorism (COM(2017)0799 — 2018/2061(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0300"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the Lebanese Republic on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Lebanese competent authorities for fighting serious crime and terrorism (COM(2017)0805 — 2018/2065(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0297"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the State of Israel on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Israeli competent authorities for fighting serious crime and terrorism (COM(2017)0806 — 2018/2062(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018IP0299"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-07-04"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 4 July 2018 on the Commission recommendation for a Council decision authorising the opening of negotiations for an agreement between the European Union and the Kingdom of Morocco on the exchange of personal data between the European Union Agency for Law Enforcement Cooperation (Europol) and the Moroccan competent authorities for fighting serious crime and terrorism (COM(2017)0808 — 2018/2064(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32016R0679R(02)"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "corrects"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-05-23"
+    },
+    "title": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "Corrigendum to Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (OJ L 119, 4.5.2016)"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018DC0237"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-04-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT, THE EUROPEAN COUNCIL, THE COUNCIL, THE EUROPEAN ECONOMIC AND SOCIAL COMMITTEE AND THE COMMITTEE OF THE REGIONS Artificial Intelligence for Europe"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52018DC0043"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2018-01-24"
+    },
+    "title": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL Stronger protection, new opportunities - Commission guidance on the direct application of the General Data Protection Regulation as of 25 May 2018"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0488"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-12-12"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 12 December 2017 on ‘Towards a digital trade strategy’ (2017/2065(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0366"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-10-03"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 3 October 2017 on the fight against cybercrime (2017/2068(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0271"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-06-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 15 June 2017 on a European Agenda for the collaborative economy (2017/2003(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0272"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-06-15"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 15 June 2017 on online platforms and the digital single market (2016/2276(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0205"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-05-16"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 16 May 2017 on the EU eGovernment Action Plan 2016-2020 (2016/2273(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0131"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-04-06"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 6 April 2017 on the adequacy of the protection afforded by the EU-US Privacy Shield (2016/3018(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0076"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-03-14"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 14 March 2017 on fundamental rights implications of big data: privacy, data protection, non-discrimination, security and law-enforcement (2016/2225(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52017IP0052"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2017-02-16"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 16 February 2017 on the European Cloud Initiative (2016/2145(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "32016R0679R(01)"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "corrects"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2016-11-22"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "0"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52016IP0403"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2016-10-25"
+    },
+    "title": {
+     "type": "literal",
+     "xml:lang": "en",
+     "value": "European Parliament resolution of 25 October 2016 on the fight against corruption and follow-up of the CRIM resolution (2015/2110(INI))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   },
+   {
+    "celex": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "52016IP0233"
+    },
+    "rel": {
+     "type": "literal",
+     "value": "based_on"
+    },
+    "date": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#date",
+     "value": "2016-05-26"
+    },
+    "title": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#string",
+     "value": "European Parliament resolution of 26 May 2016 on transatlantic data flows (2016/2727(RSP))"
+    },
+    "eng": {
+     "type": "literal",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "value": "1"
+    }
+   }
+  ]
+ }
+}

@@ -51,6 +51,9 @@ kurallar:
   - ad: yapay_zeka_en
     puan: 4
     desen: 'artificial intelligence|ai system'
+  - ad: gdpr_en
+    puan: 4
+    desen: 'regulation \(eu\) 2016/679|general data protection regulation|transfers? of personal data to third countr'
 
   # ---- Belgenin bulunduğu liste (alan: kesif) ----
   # KVKK'nın İlke Kararları ve Kurul Kararları listelerindeki her belge tanımı gereği kural koyar. Metin
@@ -60,6 +63,12 @@ kurallar:
     puan: 5
     alan: kesif
     desen: '^kvkk/(ilke_kararlari|kurul_kararlari)$'
+  # EUR-Lex'ten yalnızca izlenen işlemleri (AI Act, GDPR) değiştiren, düzelten, kaldıran ya da onlara
+  # dayanan bağlayıcı işlemler gelir: sorgunun kendisi filtredir.
+  - ad: eurlex_izlenen_islem
+    puan: 5
+    alan: kesif
+    desen: '^eurlex/(ai_act|gdpr)_(amends|corrects|repeals|based_on)$'
 
   # ---- Dedektörlerin tanıdığı veri türleri ----
   - ad: kimlik_numarasi

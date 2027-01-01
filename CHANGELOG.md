@@ -30,6 +30,9 @@
   (KVKK karar listesindeki belge metni okunamasa da aday). Başlığa göre dar hariç tutma kuralları.
   `www.kvkk.gov.tr` ara sertifikayı göndermediği için eksik GlobalSign ara sertifikası pakette; doğrulama
   kapatılmaz. Docker imajı günlük olarak `--kaynak hepsi` çalışır.
+- Mevzuat toplayıcıya EUR-Lex kaynağı (`--kaynak eurlex`): AB Yayın Ofisi'nin açık CELLAR SPARQL uç noktasından
+  AI Act (32024R1689) ve GDPR'ı (32016R0679) değiştiren, düzelten, kaldıran ya da onlara dayanan bağlayıcı işlemler
+  ve Komisyon kılavuzları; yalnızca İngilizce sürümü olanlar (düzeltmeler dile özgü). Metin XHTML, yoksa PDF.
 
 ### Güvenlik
 

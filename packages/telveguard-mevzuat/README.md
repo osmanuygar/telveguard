@@ -15,14 +15,14 @@ yalnızca onaylanmış katalog paketi gider.
 | --- | --- |
 | Resmî Gazete | Var: günlük fihrist, mükerrer sayılar, HTML ve PDF (taranmış sayfalar OCR) |
 | KVKK | Var: İlke Kararları, Kurul Kararları, Kurul Karar Özetleri, Rehberler, Duyurular |
-| EUR-Lex | Sonraki adım |
+| EUR-Lex | Var: AI Act ve GDPR'ı değiştiren, düzelten, kaldıran ya da onlara dayanan bağlayıcı işlemler (CELLAR SPARQL) |
 
 ## Çalıştırma
 
 ```bash
 # Docker (önerilen: OCR için Tesseract + Türkçe dil paketi imajda)
 docker build -t telveguard-mevzuat packages/telveguard-mevzuat
-docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat                       # günlük: Resmî Gazete + KVKK yenileri
+docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat                       # günlük: Resmî Gazete + KVKK + EUR-Lex
 docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat topla --cikti /veri --baslangic 2024-01-01 --bitis 2024-01-31
 docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat topla --cikti /veri --kaynak kvkk --tum   # KVKK arşivi (bir kez)
 
@@ -35,7 +35,7 @@ telve-mevzuat olc   --veri-seti datasets/mevzuat
 
 Günlük çalıştırma için `--kaynak hepsi` ile `--baslangic` vermeden cron'a koyun (Docker imajının
 varsayılanı): Resmî Gazete son başarılı günün ertesinden bugüne, KVKK her bölümde bilinen belgeye
-ulaşana kadar toplanır. Başarısız bir gün (fihrist alınamadı, belge indirilemedi) "son başarılı gün"ü ilerletmez,
+ulaşana kadar toplanır; EUR-Lex'te ilişkili işlemler her seferinde sorulur, yalnızca yenileri indirilir. Başarısız bir gün (fihrist alınamadı, belge indirilemedi) "son başarılı gün"ü ilerletmez,
 sonraki çalışmada tekrar denenir. Hata varsa çıkış kodu 1'dir.
 
 | Ortam değişkeni | Anlamı |
@@ -66,6 +66,29 @@ yeniden çalışır; belge tekrar indirilmez.
 
 "Veri İhlali Bildirimleri" bölümü toplanmaz: tek tek veri sorumlularının ihlal duyurularıdır, kural
 koymaz.
+
+## EUR-Lex
+
+AB Yayın Ofisi'nin açık CELLAR SPARQL uç noktası (kayıt gerekmez). Tüm AB Resmî Gazetesi taranmaz;
+izlenen işlemlerle ilişkili belgeler sorulur. Sorgunun kendisi ilk filtredir.
+
+| İzlenen | CELEX | Neden |
+| --- | --- | --- |
+| AI Act | 32024R1689 | Katalogdaki risk sınıfları, tarihler ve yükümlülükler (Digital Omnibus: 32026R1744) |
+| GDPR | 32016R0679 | Yurt dışı aktarımın AB karşılığı: yeterlilik kararları, standart sözleşme maddeleri |
+
+İlişkiler: değiştiren (`amends`), düzelten (`corrects`), kaldıran (`repeals`), dayanağı olan (`based_on`:
+uygulama / yetki devri işlemleri, kararlar). Alınanlar:
+
+- **Bağlayıcı işlemler** (CELEX sektör 3) ve Resmî Gazete C serisindeki Komisyon kılavuzları (`52...XC`).
+  Parlamento kararları, Komisyon iletişimleri ve öneriler alınmaz (`baglayici_degil`).
+- **İngilizce sürümü olanlar.** Düzeltmeler dile özgüdür: AI Act'in dört düzeltmesinin hiçbiri İngilizce
+  değil (ör. 32024R1689R(03) yalnızca Çekçe). İngilizce metni değiştirmeyen düzeltme kataloğu etkilemez
+  (`ingilizce_yok`).
+
+Metin CELLAR içerik eşleştirmesiyle alınır (XHTML, yoksa PDF); bağlantı olarak EUR-Lex sayfası saklanır.
+id `YYYY-eurlex-<celex>` (ör. `2026-eurlex-32026r1744`), `kaynak.kesif` ör. `eurlex/ai_act_amends`.
+Canlı deneme (1.1.2027): 111 ilişkili belge, 20'si alındı (AI Act 5, GDPR 15), hepsi XHTML, 21 sn.
 
 ## TLS
 
