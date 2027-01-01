@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+from datetime import date
 from html.parser import HTMLParser
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -118,3 +119,24 @@ def pdf_text(raw: bytes, ocr: Optional[Callable[[Any], str]] = None) -> Tuple[st
         return clean("\n".join(pages)), stats
     finally:
         pdf.close()
+
+
+def pdf_date(raw: bytes) -> Optional[date]:
+    """PDF'in oluşturulma tarihi (CreationDate, 'D:YYYYMMDD...'); yoksa ya da bozuksa None."""
+    import pypdfium2 as pdfium
+
+    try:
+        pdf = pdfium.PdfDocument(raw)
+    except Exception:
+        return None
+    try:
+        meta = pdf.get_metadata_dict()
+    finally:
+        pdf.close()
+    m = re.match(r"(?:D:)?(\d{4})(\d{2})(\d{2})", (meta.get("CreationDate") or "").strip())
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None

@@ -21,6 +21,8 @@ models/
 .env.*
 *.pem
 *.key
+# İstisna: mevzuat toplayıcının herkese açık ara CA sertifikaları (gizli değil; TLS zincirindeki eksik halka)
+!packages/telveguard-mevzuat/telveguard_mevzuat/ca/*.pem
 
 # Helm paketleri
 deploy/helm/**/*.tgz

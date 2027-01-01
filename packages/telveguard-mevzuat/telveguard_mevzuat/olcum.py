@@ -32,7 +32,10 @@ def olc(veri_seti: Path, filtre: Filtre, yalniz_gozden_gecen: bool = False) -> D
                 yalniz_gozden_gecen and not rec.get("ikinci_goz")):
             atlanan += 1
             continue
-        aday = filtre.degerlendir(metin_yolu.read_text(encoding="utf-8")).aday
+        # Toplayıcıyla aynı: başlık puana ve hariç tutma kurallarına, keşif listesi kesif kurallarına girer
+        kaynak = rec.get("kaynak") or {}
+        aday = filtre.degerlendir(metin_yolu.read_text(encoding="utf-8"), baslik=kaynak.get("baslik"),
+                                  kesif=kaynak.get("kesif")).aday
         if ilgili and aday:
             tp += 1
         elif ilgili:

@@ -14,7 +14,7 @@ yalnızca onaylanmış katalog paketi gider.
 | Kaynak | Durum |
 | --- | --- |
 | Resmî Gazete | Var: günlük fihrist, mükerrer sayılar, HTML ve PDF (taranmış sayfalar OCR) |
-| KVKK (karar, rehber, duyuru) | Sonraki adım |
+| KVKK | Var: İlke Kararları, Kurul Kararları, Kurul Karar Özetleri, Rehberler, Duyurular |
 | EUR-Lex | Sonraki adım |
 
 ## Çalıştırma
@@ -22,8 +22,9 @@ yalnızca onaylanmış katalog paketi gider.
 ```bash
 # Docker (önerilen: OCR için Tesseract + Türkçe dil paketi imajda)
 docker build -t telveguard-mevzuat packages/telveguard-mevzuat
-docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat                       # son başarılı günden bugüne
+docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat                       # günlük: Resmî Gazete + KVKK yenileri
 docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat topla --cikti /veri --baslangic 2024-01-01 --bitis 2024-01-31
+docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat topla --cikti /veri --kaynak kvkk --tum   # KVKK arşivi (bir kez)
 
 # Doğrudan
 pip install -e packages/telveguard-mevzuat
@@ -32,17 +33,47 @@ telve-mevzuat ozet  --cikti /veri/mevzuat
 telve-mevzuat olc   --veri-seti datasets/mevzuat
 ```
 
-Günlük çalıştırma için `--baslangic` vermeden cron'a koyun: son başarılı günün ertesinden bugüne
-toplar. Başarısız bir gün (fihrist alınamadı, belge indirilemedi) "son başarılı gün"ü ilerletmez,
+Günlük çalıştırma için `--kaynak hepsi` ile `--baslangic` vermeden cron'a koyun (Docker imajının
+varsayılanı): Resmî Gazete son başarılı günün ertesinden bugüne, KVKK her bölümde bilinen belgeye
+ulaşana kadar toplanır. Başarısız bir gün (fihrist alınamadı, belge indirilemedi) "son başarılı gün"ü ilerletmez,
 sonraki çalışmada tekrar denenir. Hata varsa çıkış kodu 1'dir.
 
 | Ortam değişkeni | Anlamı |
 | --- | --- |
 | `MEVZUAT_USER_AGENT` | HTTP istemci adı (varsayılan `mevzuat-toplayici/<sürüm>`; kurum ya da kişi bilgisi içermez) |
+| `MEVZUAT_CA_FILE` | Ek CA (PEM): merkez sunucu TLS'i açan bir kurum vekil sunucusunun arkasındaysa |
 | `LOG_LEVEL` | `INFO` (varsayılan): her aday bir satır |
 
 İstekler arasında varsayılan 1 saniye beklenir (`--bekleme`); 5xx ve bağlantı hatalarında üç
 deneme yapılır.
+
+## KVKK
+
+`www.kvkk.gov.tr` liste sayfaları en yeniden eskiye taranır. İlk kurulumda `--tum` ile arşivin
+tamamı (bugün ~86 liste sayfası), sonra günlük çalıştırmada her bölüm bilinmeyen belge içermeyen
+ilk sayfada biter. `--bolum` ile tek bölüm seçilebilir.
+
+| Bağlantı | Nasıl alınır |
+| --- | --- |
+| Resmî Gazete PDF'i (İlke / Kurul kararları) | Resmî Gazete uyarlayıcısıyla **aynı id** (`2026-rg-20261008-6`): aynı belge iki kez toplanmaz |
+| KVKK içerik sayfası (karar özeti, duyuru) | Gövde + sayfadaki KVKK PDF ekleri (en fazla 5); id `YYYY-kvkk-<içerik no>` |
+| KVKK PDF'i (rehber, bülten) | Tarih listede yoksa PDF'in oluşturulma tarihi (`toplama.tarih_tahmini: pdf_olusturma`) |
+| Başka site (ör. mevzuat.gov.tr) | Alınmaz, `dis_baglanti` olarak sayılır |
+
+Belgenin bulunduğu liste `kaynak.kesif`'e yazılır (ör. `kvkk/ilke_kararlari`). Bir belge önce Resmî
+Gazete fihristinden toplanmış, sonra KVKK karar listesinde görülmüşse kaydına keşif eklenir ve filtre
+yeniden çalışır; belge tekrar indirilmez.
+
+"Veri İhlali Bildirimleri" bölümü toplanmaz: tek tek veri sorumlularının ihlal duyurularıdır, kural
+koymaz.
+
+## TLS
+
+Doğrulama kapatılmaz. `www.kvkk.gov.tr` ara sertifikayı göndermiyor; tarayıcılar ve macOS eksiği
+kendisi tamamlar, Python / Linux tamamlamaz. Eksik halka (`GlobalSign GCC R46 OV TLS CA 2025`)
+`telveguard_mevzuat/ca/` altında, kaynağı ve parmak iziyle; certifi köklerine eklenir. Süresi 23.6.2029'da
+biter; bitişe 60 gün kala test kırılır. Yenisini eklemek için sunucu sertifikasının AIA adresinden
+indirip `openssl verify -CAfile $(python -m certifi)` ile doğrulayın ve aynı klasöre koyun.
 
 ## Çıktı
 
@@ -81,7 +112,14 @@ toplama:
 ## İlgi filtresi
 
 Kural tabanlı ilk aşama: `telveguard_mevzuat/kurallar.yaml`. Her kural tam metinde (başlık dahil)
-bir kez sayılır, puanlar toplanır, eşik ve üstü aday olur. Eşleşme büyük / küçük harf, Türkçe i / İ
+bir kez sayılır, puanlar toplanır, eşik ve üstü aday olur.
+
+- `alan: kesif` kuralları belgenin bulunduğu listeye bakar: KVKK İlke / Kurul Kararları listesindeki
+  her belge kural koyar ve metni okunamasa da aday olur.
+- `haric` kuralları başlığa bakar; eşleşen belge puanı ne olursa olsun aday olmaz ve kararda hangi
+  kuralla elendiği yazılır. Dar tutulur: yalnızca ihlal duyurusunun kendi başlık biçimi ve etkinlik
+  haberleri. Canlı denemede "veri ihlali bildirimi" geçen her başlığı eleyen geniş bir desen, kural koyan
+  bir Kurul kararını (2019/271) eliyordu. Eşleşme büyük / küçük harf, Türkçe i / İ
 / ı ve şapka farkı gözetmez. Kurallar kod değişikliği olmadan YAML'dan ayarlanır; başka bir dosya
 için `--kurallar`.
 

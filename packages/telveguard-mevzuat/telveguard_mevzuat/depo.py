@@ -23,25 +23,65 @@ class Depo:
         self.root = Path(root)
         (self.root / "belgeler").mkdir(parents=True, exist_ok=True)
         (self.root / "metinler").mkdir(parents=True, exist_ok=True)
+        self._urls = None
 
     def var(self, belge_id: str) -> bool:
         return (self.root / "belgeler" / f"{belge_id}.yaml").is_file()
 
+    def _url_index(self) -> Dict[str, str]:
+        if self._urls is None:
+            self._urls = {(d.get("kaynak") or {}).get("url"): d["id"] for d in self.belgeler()}
+        return self._urls
+
+    def url_bilinen(self, url: str) -> bool:
+        """Bu adresten belge daha önce kaydedildi mi (id'si indirmeden önce bilinmeyen KVKK belgeleri için)."""
+        return url in self._url_index()
+
+    def _yaz(self, kayit: Dict[str, Any]) -> None:
+        (self.root / "belgeler" / f"{kayit['id']}.yaml").write_text(
+            yaml.safe_dump(kayit, allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
+
+    @staticmethod
+    def _filtrele(filtre: Filtre, metin: str, kaynak: Dict[str, Any], eksik: bool) -> Dict[str, Any]:
+        # Başlık da taranır: gövdesi taranmış görüntü olan bir Kurul kararı OCR olmadan da başlığından yakalanır
+        karar = filtre.degerlendir(metin, eksik_metin=eksik, baslik=kaynak.get("baslik"), kesif=kaynak.get("kesif"))
+        return {**karar.to_dict(), "kurallar_surum": filtre.surum, "esik": filtre.esik}
+
     def kaydet(self, belge: Belge, filtre: Filtre) -> Dict[str, Any]:
         k = belge.kalem
-        # Başlık da taranır: gövdesi taranmış görüntü olan bir Kurul kararı OCR olmadan da başlığından yakalanır
-        karar = filtre.degerlendir(f"{k.baslik}\n{belge.metin}", eksik_metin=belge.ek.get("okunamayan_sayfa", 0) > 0)
+        ek = dict(belge.ek)
+        kaynak = belge.kaynak()
+        if ek.get("kesif"):
+            kaynak["kesif"] = ek.pop("kesif")   # veri seti kaydına geçer: olc aynı kararı yeniden üretir
         kayit = {
             "id": k.id,
-            "kaynak": belge.kaynak(),
-            "filtre": {**karar.to_dict(), "kurallar_surum": filtre.surum, "esik": filtre.esik},
+            "kaynak": kaynak,
+            "filtre": self._filtrele(filtre, belge.metin, kaynak, ek.get("okunamayan_sayfa", 0) > 0),
             "toplama": {"bolum": k.bolum, "tur_basligi": k.tur_basligi, "bicim": belge.bicim,
-                        "parmak_izi": belge.parmak_izi, **belge.ek,
+                        "parmak_izi": belge.parmak_izi, **ek,
                         "alindi": datetime.now(timezone.utc).isoformat(timespec="seconds")},
         }
         (self.root / "metinler" / f"{k.id}.txt").write_text(belge.metin + "\n", encoding="utf-8")
-        (self.root / "belgeler" / f"{k.id}.yaml").write_text(
-            yaml.safe_dump(kayit, allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
+        self._yaz(kayit)
+        if self._urls is not None:
+            self._urls[k.url] = k.id
+        return kayit
+
+    def kesif_ekle(self, url: str, kesif: str, filtre: Filtre) -> Optional[Dict[str, Any]]:
+        """Daha önce başka yoldan (ör. Resmî Gazete fihristi) toplanmış belge bir listede de görüldü:
+        keşif bilgisi eklenir ve filtre yeniden çalışır. Kayıt değiştiyse güncel kaydı döndürür."""
+        bid = self._url_index().get(url)
+        if bid is None:
+            return None
+        path = self.root / "belgeler" / f"{bid}.yaml"
+        kayit = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if kayit["kaynak"].get("kesif"):
+            return None
+        kayit["kaynak"]["kesif"] = kesif
+        metin = (self.root / "metinler" / f"{bid}.txt").read_text(encoding="utf-8")
+        kayit["filtre"] = self._filtrele(filtre, metin, kayit["kaynak"],
+                                         kayit.get("toplama", {}).get("okunamayan_sayfa", 0) > 0)
+        self._yaz(kayit)
         return kayit
 
     def belgeler(self) -> Iterator[Dict[str, Any]]:

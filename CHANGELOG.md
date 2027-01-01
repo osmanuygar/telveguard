@@ -24,6 +24,12 @@
   (`kurallar.yaml`, başlık + tam metin, her eşleşme metindeki yeriyle). Çıktı veri setiyle aynı biçimde: toplanan
   belge etiket eklenerek veri seti kaydına dönüşür. `telve-mevzuat olc` filtreyi etiketli veri setine karşı ölçer
   (yakalama hedefi %95). Merkez sunucuda çalışır, gateway'e girmez; Dockerfile Tesseract içerir.
+- Mevzuat toplayıcıya KVKK kaynağı: İlke Kararları, Kurul Kararları, Kurul Karar Özetleri, Rehberler,
+  Duyurular (`--kaynak kvkk|hepsi`, ilk kurulum `--tum`). Resmî Gazete'ye giden bağlantılar aynı id'yle
+  alınır (tek kayıt); belgenin bulunduğu liste `kaynak.kesif`'e yazılır ve `alan: kesif` kurallarına girer
+  (KVKK karar listesindeki belge metni okunamasa da aday). Başlığa göre dar hariç tutma kuralları.
+  `www.kvkk.gov.tr` ara sertifikayı göndermediği için eksik GlobalSign ara sertifikası pakette; doğrulama
+  kapatılmaz. Docker imajı günlük olarak `--kaynak hepsi` çalışır.
 
 ### Güvenlik
 
