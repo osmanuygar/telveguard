@@ -17,6 +17,7 @@ from urllib.parse import urljoin
 import httpx
 
 from .belge import Belge, Kalem
+from .http import NazikIstemci
 from .metin import clean, decode_html, html_text, pdf_text
 
 BASE = "https://www.resmigazete.gov.tr/eskiler/"
@@ -125,36 +126,32 @@ def parse_fihrist(raw: bytes, gun: date, url: str) -> Tuple[List[Kalem], List[st
     return items, extra
 
 
+def kalem_from_url(url: str, baslik: str, sayi: Optional[str] = None) -> Optional[Kalem]:
+    """Başka bir kaynağın (ör. KVKK karar listesi) Resmî Gazete bağlantısı -> fihristtekiyle aynı id'li kalem.
+
+    Aynı belge iki uyarlayıcıdan gelirse tek kayıt olur: hangisi önce bulursa o kaydeder."""
+    m = _ITEM_RE.search(url)
+    if not m or "resmigazete.gov.tr/eskiler/" not in url:
+        return None
+    ymd, muk, sira = m.group(1), m.group(2).lower(), m.group(3)
+    return Kalem(kaynak_tur=KAYNAK_TUR, id=f"{ymd[:4]}-rg-{ymd}{muk}-{sira}", baslik=baslik, url=url,
+                 yayim_tarihi=date(int(ymd[:4]), int(ymd[4:6]), int(ymd[6:])), sayi=sayi)
+
+
 class FihristYok(Exception):
     """O gün için fihrist bulunamadı (Resmî Gazete her gün yayımlanır: anormal)."""
 
 
 class ResmiGazete:
-    """Nazik istemci: istekler arası bekleme, geçici hatada yeniden deneme."""
+    """Fihrist ve belge indirme; bekleme / yeniden deneme NazikIstemci'de."""
 
-    def __init__(self, client: httpx.Client, bekleme: float = 1.0, deneme: int = 3,
+    def __init__(self, client, bekleme: float = 1.0, deneme: int = 3,
                  uyu: Callable[[float], None] = time.sleep, ocr: Optional[Callable[[Any], str]] = None):
-        self.client, self.bekleme, self.deneme, self._uyu, self.ocr = client, bekleme, deneme, uyu, ocr
-        self._son = 0.0
+        self.http = client if isinstance(client, NazikIstemci) else NazikIstemci(client, bekleme, deneme, uyu)
+        self.ocr = ocr
 
     def _get(self, url: str) -> httpx.Response:
-        for i in range(self.deneme):
-            gecen = time.monotonic() - self._son
-            if gecen < self.bekleme:
-                self._uyu(self.bekleme - gecen)
-            self._son = time.monotonic()
-            try:
-                r = self.client.get(url)
-            except httpx.TransportError:
-                if i == self.deneme - 1:
-                    raise
-                self._uyu(2 ** i)
-                continue
-            if r.status_code >= 500 and i < self.deneme - 1:
-                self._uyu(2 ** i)
-                continue
-            return r
-        raise AssertionError("ulaşılmaz")
+        return self.http.get(url)
 
     def fihrist(self, gun: date) -> List[Kalem]:
         r = self._get(fihrist_url(gun))

@@ -73,7 +73,9 @@ alarm oranını ölçebilmek için ilgisiz metinler de etiketlenir:
    küçük harf, rakam ve tire), ör. `2024-kanun-7499`. Dosya adı ile `id` aynı olmalı.
 2. Metnin tam halini `metinler/<id>.txt` dosyasına düz metin olarak koyun (resmî kaynaktan; PDF ise
    metni kopyalayın). Sayfa üst / alt bilgilerini silebilirsiniz, içeriği değiştirmeyin.
-3. `kaynak` alanlarını doldurun: tür, resmî başlık, sayı, yayım tarihi, resmî URL.
+3. `kaynak` alanlarını doldurun: tür, resmî başlık, sayı, yayım tarihi, resmî URL. Kayıt toplayıcıdan
+   (`packages/telveguard-mevzuat`) geliyorsa bu blok hazırdır; içindeki `kesif` alanını (belgenin
+   bulunduğu liste, ör. `kvkk/ilke_kararlari`) silmeyin: filtrenin ölçümü onu kullanır.
 4. `etiket.ilgili` ve `etiket.gerekce`.
 5. İlgiliyse her değişiklik için bir **etki** ekleyin:
 

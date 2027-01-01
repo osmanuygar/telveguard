@@ -52,7 +52,34 @@ kurallar:
     puan: 4
     desen: 'artificial intelligence|ai system'
 
+  # ---- Belgenin bulunduğu liste (alan: kesif) ----
+  # KVKK'nın İlke Kararları ve Kurul Kararları listelerindeki her belge tanımı gereği kural koyar. Metin
+  # okunamasa da (taranmış PDF, OCR yok) ve başlıkta "Kişisel Verileri Koruma" geçmese de ("Kurulun ...
+  # İlke Kararı") aday olur. Canlı denemede 2026/2035 sayılı ilke kararı tam da böyle kaçıyordu.
+  - ad: kvkk_karar_listesi
+    puan: 5
+    alan: kesif
+    desen: '^kvkk/(ilke_kararlari|kurul_kararlari)$'
+
   # ---- Dedektörlerin tanıdığı veri türleri ----
   - ad: kimlik_numarasi
     puan: 1
     desen: 'kimlik numarası|vergi kimlik numarası'
+
+# ---- Hariç tutma ----
+# Başlığı eşleşen belge, puanı ne olursa olsun aday olmaz; kararda hangi kuralla hariç tutulduğu yazılır
+# (`haric`). Yalnızca kural koymadığı kesin olan türler için kullanın: her hariç tutma yakalamayı
+# düşürebilir, `olc` ile ölçün. KVKK'nın yayımladığı hemen her metin "kişisel veri" içerdiği için bu
+# kaynakta puan tek başına ayırt etmez; ayırt etmeyi ikinci aşama (sınıflandırıcı) yapacak.
+haric:
+  - ad: veri_ihlali_bildirimi
+    # Yalnızca duyurunun kendi başlık biçimi. "veri ihlali bildirimi" geçen her başlık DEĞİL: Kurulun
+    # 2019/271 sayılı kararı (bildirimde bulunması gereken asgari unsurlar) kural koyar ve elenmemeli.
+    desen: '^kamuoyu duyurusu \(veri ihlali bildirimi\)'
+    gerekce: >-
+      Tek bir veri sorumlusunun ihlal bildirimi; kural koymaz. KVKK'nın "Veri İhlali Bildirimleri" bölümü
+      toplanmıyor; bu kural, böyle bir bildirim başka bir bölümde (ör. duyurular) yayımlanırsa diye.
+  - ad: etkinlik_haberi
+    desen: 'gerçekleştirildi$'
+    gerekce: >-
+      Çalıştay, toplantı, ziyaret haberi. Tanıtılan yeni bir rehber ayrıca Rehberler bölümünden toplanır.
