@@ -4,7 +4,8 @@ telve-mevzuat: mevzuat toplayıcı (Ar-Ge İP2).
     telve-mevzuat topla --cikti /veri/mevzuat --baslangic 2024-03-12 [--bitis 2024-03-20]
     telve-mevzuat topla --cikti /veri/mevzuat                 # son başarılı günden bugüne (cron)
     telve-mevzuat topla --cikti /veri/mevzuat --kaynak kvkk --tum   # KVKK arşivinin tamamı (ilk kurulum)
-    telve-mevzuat topla --cikti /veri/mevzuat --kaynak hepsi        # günlük: Resmî Gazete + KVKK yenileri
+    telve-mevzuat topla --cikti /veri/mevzuat --kaynak eurlex       # AI Act / GDPR ile ilişkili AB işlemleri
+    telve-mevzuat topla --cikti /veri/mevzuat --kaynak hepsi        # günlük: Resmî Gazete + KVKK + EUR-Lex
     telve-mevzuat ozet  --cikti /veri/mevzuat
     telve-mevzuat olc   --veri-seti datasets/mevzuat [--yalniz-gozden-gecen]
 
@@ -27,6 +28,9 @@ from .depo import Depo, gunler
 from .filtre import Filtre
 from .metin import Tesseract
 from .olcum import olc, ozet
+from .eurlex import IZLENEN, EurLex
+from .eurlex import KAYNAK_TUR as EURLEX_TUR
+from .eurlex import baglayici, eurlex_url
 from .http import NazikIstemci
 from .kvkk import BOLUMLER, MAX_SAYFA, Kvkk
 from .kvkk import hedef as kvkk_hedef
@@ -151,6 +155,40 @@ def _topla_kvkk(args, http: NazikIstemci, ocr, depo: Depo, filtre: Filtre) -> Li
     return hatalar
 
 
+def _topla_eurlex(args, http: NazikIstemci, ocr, depo: Depo, filtre: Filtre) -> List[dict]:
+    """İzlenen her AB işlemi için ilişkili belgeler tek sorguyla gelir (birkaç düzine): her çalıştırmada
+    tamamı sorulur, yalnızca yeni olanlar indirilir."""
+    ex = EurLex(http, ocr=ocr)
+    hatalar: List[dict] = []
+    sayac = {**_sayac(), "baglayici_degil": 0, "ingilizce_yok": 0}
+    for izlenen in IZLENEN:
+        try:
+            iliskililer = ex.iliskili(izlenen)
+        except (httpx.HTTPError, ValueError, KeyError) as e:
+            hatalar.append({"izlenen": izlenen, "hata": f"SPARQL sorgusu başarısız: {type(e).__name__}: {e}"})
+            continue
+        if not iliskililer:
+            hatalar.append({"izlenen": izlenen, "hata": "SPARQL sonucu boş (uç nokta ya da şema değişmiş olabilir)"})
+        for i in iliskililer:
+            sayac["kalem"] += 1
+            if not baglayici(i.celex):
+                sayac["baglayici_degil"] += 1
+                continue
+            if not i.ingilizce:
+                sayac["ingilizce_yok"] += 1
+                continue
+            url = eurlex_url(i.celex)
+            if depo.url_bilinen(url):
+                continue        # aynı belge iki ilişkiyle (ör. amends + based_on) gelirse ilki kaydeder
+            try:
+                _kaydet(depo, ex.belge(i), filtre, sayac)
+            except Exception as e:
+                hatalar.append({"izlenen": izlenen, "celex": i.celex, "hata": f"{type(e).__name__}: {e}"})
+    depo.durum_yaz(EURLEX_TUR, None, hatalar)
+    print(json.dumps({"kaynak": EURLEX_TUR, **sayac, "hata": len(hatalar)}, ensure_ascii=False))
+    return hatalar
+
+
 def topla(args) -> int:
     depo = Depo(Path(args.cikti))
     filtre = Filtre.yukle(args.kurallar)
@@ -166,6 +204,8 @@ def topla(args) -> int:
             hatalar += _topla_rg(args, http, o, depo, filtre)
         if args.kaynak in ("kvkk", "hepsi"):
             hatalar += _topla_kvkk(args, http, o, depo, filtre)
+        if args.kaynak in ("eurlex", "hepsi"):
+            hatalar += _topla_eurlex(args, http, o, depo, filtre)
     for h in hatalar:
         print("HATA", json.dumps(h, ensure_ascii=False), file=sys.stderr)
     return 1 if hatalar else 0
@@ -194,7 +234,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     t = sub.add_parser("topla", help="kaynaklardan belgeleri topla ve filtrele")
     t.add_argument("--cikti", required=True, help="çıktı klasörü (belgeler/, metinler/, durum.json)")
-    t.add_argument("--kaynak", choices=["resmi-gazete", "kvkk", "hepsi"], default="resmi-gazete")
+    t.add_argument("--kaynak", choices=["resmi-gazete", "kvkk", "eurlex", "hepsi"], default="resmi-gazete")
     t.add_argument("--baslangic", type=_date, help="Resmî Gazete: YYYY-MM-DD (yoksa son başarılı günün ertesi)")
     t.add_argument("--bitis", type=_date, help="Resmî Gazete: YYYY-MM-DD (yoksa başlangıç; o da yoksa bugün)")
     t.add_argument("--tum", action="store_true",

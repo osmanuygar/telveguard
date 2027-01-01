@@ -1,6 +1,6 @@
 # Mevzuat toplayıcı (Ar-Ge İP2). Merkez sunucuda çalışır (internete çıkar); gateway imajına girmez.
 #   docker build -t telveguard-mevzuat packages/telveguard-mevzuat
-#   docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat              # günlük: Resmî Gazete + KVKK yenileri
+#   docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat              # günlük: Resmî Gazete + KVKK + EUR-Lex
 #   docker run --rm -v /veri/mevzuat:/veri telveguard-mevzuat topla --cikti /veri --baslangic 2024-01-01 --bitis 2024-01-31
 FROM python:3.12-slim
 # Resmî Gazete PDF'lerinin gövdesi çoğunlukla taranmış görüntüdür: OCR zorunlu (Türkçe)
